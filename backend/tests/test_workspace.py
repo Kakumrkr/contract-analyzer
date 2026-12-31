@@ -124,8 +124,8 @@ def test_origin_and_headers(client):
 
 def test_public_evaluation_is_offline(client, fake_llm):
     r = client.get("/evaluation").json()
-    assert r["cases"] == 8 and len(r["details"]) == 8
-    assert r["model"] is None and all(v == 8 for v in r["counts"].values())
+    assert r["cases"] == len(r["details"]) == 11
+    assert r["model"] is None and all(v == 11 for v in r["counts"].values())
     assert not fake_llm.calls
 
 

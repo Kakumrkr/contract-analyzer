@@ -1,0 +1,3965 @@
+[
+ {
+  "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").\n1. Term\n1.1 This Agreement starts on January 1, 2025 and ends on December 31, 2025.\n1.2 It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.\n2. Fees and Payment\n2.1 Client shall pay Vendor a total fee of $240,000, invoiced monthly.\n2.2 Invoices are payable within 30 days (Net 30).\n2.3 Vendor may increase its rates by up to 10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party may terminate for convenience on 30 days written notice.\n5.2 Either party may terminate immediately for material breach not cured\nwithin 15 days of notice.\n\n[Page 3]\n6. Force Majeure\n6.1 Neither party is liable for delays caused by events beyond its control,\nincluding adverse market conditions.\n7. Governing Law\n7.1 This Agreement is governed by the laws of the State of Delaware, USA.\nSigned for Acme Corp: ____________ Signed for Northwind: ____________",
+  "checks": [
+   {
+    "quote": "total liability is … The cap does not",
+    "hit": {
+     "text": "total liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not",
+     "start": 836,
+     "end": 922,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "capped at fees paid in the preceding 3 months.\n4.2",
+       "start": 855,
+       "end": 905
+      }
+     ],
+     "lead": {
+      "text": "Vendor's",
+      "start": 827,
+      "end": 835
+     },
+     "rest": {
+      "text": "apply to Client's liability for IP infringement claims.",
+      "start": 923,
+      "end": 978
+     },
+     "turns": [
+      "3",
+      "4.2"
+     ]
+    }
+   },
+   {
+    "quote": "than 1 … total liability is capped",
+    "hit": null
+   },
+   {
+    "quote": "(\"Client\") and Northwind Software Ltd (\"Vendor\"). 1. Term",
+    "hit": {
+     "text": "(\"Client\")\nand Northwind Software Ltd (\"Vendor\").\n1. Term",
+     "start": 95,
+     "end": 152,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025 between Acme Corp",
+      "start": 0,
+      "end": 94
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "1, 2025 AND ENDS ON",
+    "hit": {
+     "text": "1, 2025 and ends on",
+     "start": 190,
+     "end": 209,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "This Agreement starts on January",
+      "start": 157,
+      "end": 189
+     },
+     "rest": {
+      "text": "December 31, 2025.",
+      "start": 210,
+      "end": 228
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "cap does",
+    "hit": {
+     "text": "cap does",
+     "start": 910,
+     "end": 918,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "The",
+      "start": 906,
+      "end": 909
+     },
+     "rest": {
+      "text": "not apply to Client's liability for IP infringement claims.",
+      "start": 919,
+      "end": 978
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "6. Force Majeure 6.1 Neither",
+    "hit": {
+     "text": "6. Force Majeure\n6.1 Neither",
+     "start": 1177,
+     "end": 1205,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "party is liable for delays caused by events beyond its control,\nincluding adverse market conditions.",
+      "start": 1206,
+      "end": 1306
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": " EITHER PARTY MAY TERMINATE",
+    "hit": {
+     "text": "Either party may terminate",
+     "start": 998,
+     "end": 1024,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "for convenience on 30 days written notice.",
+      "start": 1025,
+      "end": 1067
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "may increas … 14",
+    "hit": null
+   },
+   {
+    "quote": "least 30 days",
+    "hit": {
+     "text": "least 30 days",
+     "start": 330,
+     "end": 343,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless either party\ngives written notice at",
+      "start": 233,
+      "end": 329
+     },
+     "rest": {
+      "text": "before the end of the current term.",
+      "start": 344,
+      "end": 379
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "January 1, 2025 and",
+    "hit": {
+     "text": "January 1, 2025 and",
+     "start": 182,
+     "end": 201,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "This Agreement starts on",
+      "start": 157,
+      "end": 181
+     },
+     "rest": {
+      "text": "ends on December 31, 2025.",
+      "start": 202,
+      "end": 228
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "HE PRECEDING 3 MONTHS. 4.2 THE CAP DOES NOT",
+    "hit": null
+   },
+   {
+    "quote": "by events beyond its control, including adver … is governed by the",
+    "hit": null
+   },
+   {
+    "quote": "days notice. [Pa … until full payment is received. 3.2",
+    "hit": null
+   },
+   {
+    "quote": "5. Terminatio … 5.2 Either party",
+    "hit": null
+   },
+   {
+    "quote": "2.3 Vendor may increase i … 14 days notice. [Page 2]",
+    "hit": null
+   },
+   {
+    "quote": "at least 30 ... automatically for further 12-month periods unless",
+    "hit": null
+   },
+   {
+    "quote": "Software Ltd (\"Vendor\").  … ends on December",
+    "hit": {
+     "text": "Software Ltd (\"Vendor\").\n1. Term\n1.1 This Agreement starts on January 1, 2025 and ends on December",
+     "start": 120,
+     "end": 218,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "1. Term\n1.1 This Agreement starts on January 1, 2025 and",
+       "start": 145,
+       "end": 201
+      }
+     ],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025 between Acme Corp (\"Client\")\nand Northwind",
+      "start": 0,
+      "end": 119
+     },
+     "rest": {
+      "text": "31, 2025.",
+      "start": 219,
+      "end": 228
+     },
+     "turns": [
+      "1",
+      "1.1",
+      "2025"
+     ]
+    }
+   },
+   {
+    "quote": "is capped at f … paid in the",
+    "hit": null
+   },
+   {
+    "quote": "7. Governing Law 7.1 ... for delays caused by",
+    "hit": null
+   },
+   {
+    "quote": "is unpaid for more than",
+    "hit": {
+     "text": "is unpaid for\nmore than",
+     "start": 777,
+     "end": 800,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "Any interim licence terminates automatically if an invoice",
+      "start": 718,
+      "end": 776
+     },
+     "rest": {
+      "text": "14 days.",
+      "start": 801,
+      "end": 809
+     },
+     "turns": [
+      "if"
+     ]
+    }
+   },
+   {
+    "quote": "an invoice is unpaid for more than 14 … fees",
+    "hit": {
+     "text": "an invoice is unpaid for\nmore than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped at fees",
+     "start": 766,
+     "end": 869,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "days.\n4. Liability\n4.1 Vendor's total liability is capped at",
+       "start": 804,
+       "end": 864
+      }
+     ],
+     "lead": {
+      "text": "Any interim licence terminates automatically if",
+      "start": 718,
+      "end": 765
+     },
+     "rest": {
+      "text": "paid in the preceding 3 months.",
+      "start": 870,
+      "end": 901
+     },
+     "turns": [
+      "if",
+      "4",
+      "4.1"
+     ]
+    }
+   },
+   {
+    "quote": "T LEAST 30 DAYS BEFORE",
+    "hit": null
+   },
+   {
+    "quote": "AYMENT 2.1",
+    "hit": null
+   },
+   {
+    "quote": "Corp: ____________ Signed for … ____________",
+    "hit": {
+     "text": "Corp: ____________ Signed for Northwind: ____________",
+     "start": 1414,
+     "end": 1467,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "Northwind:",
+       "start": 1444,
+       "end": 1454
+      }
+     ],
+     "lead": {
+      "text": "Signed for Acme",
+      "start": 1398,
+      "end": 1413
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "for material breach not cured within 15 … 3] 6. Force Majeure 6.1 Neither",
+    "hit": null
+   },
+   {
+    "quote": "immediately for material breach not cured within … party is liable",
+    "hit": {
+     "text": "immediately for material breach not cured\nwithin 15 days of notice.\n\n[Page 3]\n6. Force Majeure\n6.1 Neither party is liable",
+     "start": 1099,
+     "end": 1221,
+     "page": 2,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "15 days of notice.\n\n[Page 3]\n6. Force Majeure\n6.1 Neither",
+       "start": 1148,
+       "end": 1205
+      }
+     ],
+     "lead": {
+      "text": "Either party may terminate",
+      "start": 1072,
+      "end": 1098
+     },
+     "rest": {
+      "text": "for delays caused by events beyond its control,\nincluding adverse market conditions.",
+      "start": 1222,
+      "end": 1306
+     },
+     "turns": [
+      "neither",
+      "15",
+      "6",
+      "6.1"
+     ]
+    }
+   },
+   {
+    "quote": "14 days notice. [Page 2] … of Vendor until full",
+    "hit": null
+   },
+   {
+    "quote": "FTWARE LTD (\"VENDOR\"). 1.",
+    "hit": null
+   },
+   {
+    "quote": "party is liable for dela … caused by events",
+    "hit": null
+   },
+   {
+    "quote": "by up to 10% per year on 14 days",
+    "hit": {
+     "text": "by up to 10% per year on 14 days",
+     "start": 555,
+     "end": 587,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor may increase its rates",
+      "start": 525,
+      "end": 554
+     },
+     "rest": {
+      "text": "notice.",
+      "start": 588,
+      "end": 595
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "Acme Corp: ____________ Sign … ____________",
+    "hit": null
+   },
+   {
+    "quote": "ES NOT APPLY TO CLIENT'S LIABILITY FOR IP",
+    "hit": null
+   },
+   {
+    "quote": "30 days (Net … year on 14 days notice. [Page",
+    "hit": null
+   },
+   {
+    "quote": "the ... Governing Law 7.1 This",
+    "hit": null
+   },
+   {
+    "quote": "of the current term. … pay Vendor a total fee of",
+    "hit": {
+     "text": "of the current term.\n2. Fees and Payment\n2.1 Client shall pay Vendor a total fee of",
+     "start": 359,
+     "end": 442,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "2. Fees and Payment\n2.1 Client shall",
+       "start": 380,
+       "end": 416
+      }
+     ],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end",
+      "start": 233,
+      "end": 358
+     },
+     "rest": {
+      "text": "$240,000, invoiced monthly.",
+      "start": 443,
+      "end": 470
+     },
+     "turns": [
+      "unless",
+      "at least",
+      "2",
+      "2.1"
+     ]
+    }
+   },
+   {
+    "quote": "Either party ... days written notice.",
+    "hit": {
+     "text": "Either party may terminate for convenience on 30 days written notice.",
+     "start": 998,
+     "end": 1067,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "may terminate for convenience on 30",
+       "start": 1011,
+       "end": 1046
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": [
+      "30"
+     ]
+    }
+   },
+   {
+    "quote": "Vendor ma … [Page",
+    "hit": null
+   },
+   {
+    "quote": "for delays caused by events beyond its … governed by the",
+    "hit": {
+     "text": "for delays caused by events beyond its control,\nincluding adverse market conditions.\n7. Governing Law\n7.1 This Agreement is governed by the",
+     "start": 1222,
+     "end": 1361,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "control,\nincluding adverse market conditions.\n7. Governing Law\n7.1 This Agreement is",
+       "start": 1261,
+       "end": 1345
+      }
+     ],
+     "lead": {
+      "text": "Neither party is liable",
+      "start": 1198,
+      "end": 1221
+     },
+     "rest": {
+      "text": "laws of the State of Delaware, USA.",
+      "start": 1362,
+      "end": 1397
+     },
+     "turns": [
+      "neither",
+      "7",
+      "7.1"
+     ]
+    }
+   },
+   {
+    "quote": "terminate for convenience on 30 days … material breach not",
+    "hit": {
+     "text": "terminate for convenience on 30 days written notice.\n5.2 Either party may terminate immediately for material breach not",
+     "start": 1015,
+     "end": 1134,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "written notice.\n5.2 Either party may terminate immediately for",
+       "start": 1052,
+       "end": 1114
+      }
+     ],
+     "lead": {
+      "text": "Either party may",
+      "start": 998,
+      "end": 1014
+     },
+     "rest": {
+      "text": "cured\nwithin 15 days of notice.",
+      "start": 1135,
+      "end": 1166
+     },
+     "turns": [
+      "5.2"
+     ]
+    }
+   },
+   {
+    "quote": "for … convenience on 30 days",
+    "hit": {
+     "text": "for\nmore than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party may terminate for convenience on 30 days",
+     "start": 787,
+     "end": 1051,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "more than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party may terminate for",
+       "start": 791,
+       "end": 1028
+      }
+     ],
+     "lead": {
+      "text": "Any interim licence terminates automatically if an invoice is unpaid",
+      "start": 718,
+      "end": 786
+     },
+     "rest": {
+      "text": "written notice.",
+      "start": 1052,
+      "end": 1067
+     },
+     "turns": [
+      "if",
+      "not",
+      "14",
+      "4",
+      "4.1",
+      "3",
+      "4.2",
+      "5",
+      "5.1"
+     ]
+    }
+   },
+   {
+    "quote": "interim licence terminates ... All deliverables remain the property of",
+    "hit": null
+   },
+   {
+    "quote": "written notice at least 30 days",
+    "hit": {
+     "text": "written notice at least 30 days",
+     "start": 312,
+     "end": 343,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless either party\ngives",
+      "start": 233,
+      "end": 311
+     },
+     "rest": {
+      "text": "before the end of the current term.",
+      "start": 344,
+      "end": 379
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "increase i … 2] 3. Intellectual Property 3.1",
+    "hit": null
+   },
+   {
+    "quote": "Vendor's total liability is",
+    "hit": {
+     "text": "Vendor's total liability is",
+     "start": 827,
+     "end": 854,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "capped at fees paid in the preceding 3 months.",
+      "start": 855,
+      "end": 901
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "BEYOND ITS CONTROL, INCLUDING ADVERSE MARKET CONDITIONS. 7.",
+    "hit": {
+     "text": "beyond its control,\nincluding adverse market conditions.\n7.",
+     "start": 1250,
+     "end": 1309,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Neither party is liable for delays caused by events",
+      "start": 1198,
+      "end": 1249
+     },
+     "rest": {
+      "text": "Governing Law",
+      "start": 1310,
+      "end": 1323
+     },
+     "turns": [
+      "neither"
+     ]
+    }
+   },
+   {
+    "quote": "Signed for Northwind:",
+    "hit": {
+     "text": "Signed for Northwind:",
+     "start": 1433,
+     "end": 1454,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Signed for Acme Corp: ____________",
+      "start": 1398,
+      "end": 1432
+     },
+     "rest": {
+      "text": "____________",
+      "start": 1455,
+      "end": 1467
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": " DELAYS CAUSED",
+    "hit": {
+     "text": "delays caused",
+     "start": 1226,
+     "end": 1239,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Neither party is liable for",
+      "start": 1198,
+      "end": 1225
+     },
+     "rest": {
+      "text": "by events beyond its control,\nincluding adverse market conditions.",
+      "start": 1240,
+      "end": 1306
+     },
+     "turns": [
+      "neither"
+     ]
+    }
+   },
+   {
+    "quote": "to ... Liability 4.1 Vendor's total liability is capped",
+    "hit": {
+     "text": "to 10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped",
+     "start": 561,
+     "end": 861,
+     "page": 1,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14 days.\n4.",
+       "start": 564,
+       "end": 812
+      }
+     ],
+     "lead": {
+      "text": "Vendor may increase its rates by up",
+      "start": 525,
+      "end": 560
+     },
+     "rest": {
+      "text": "at fees paid in the preceding 3 months.",
+      "start": 862,
+      "end": 901
+     },
+     "turns": [
+      "until",
+      "if",
+      "10%",
+      "14",
+      "3",
+      "3.1",
+      "3.2",
+      "4"
+     ]
+    }
+   },
+   {
+    "quote": "January 1, 2025 and ends on Decembe … either party gives",
+    "hit": null
+   },
+   {
+    "quote": " EVENTS BEYOND ITS",
+    "hit": {
+     "text": "events beyond its",
+     "start": 1243,
+     "end": 1260,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Neither party is liable for delays caused by",
+      "start": 1198,
+      "end": 1242
+     },
+     "rest": {
+      "text": "control,\nincluding adverse market conditions.",
+      "start": 1261,
+      "end": 1306
+     },
+     "turns": [
+      "neither"
+     ]
+    }
+   },
+   {
+    "quote": "on January 1, 2025 and ends on",
+    "hit": {
+     "text": "on January 1, 2025 and ends on",
+     "start": 179,
+     "end": 209,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "This Agreement starts",
+      "start": 157,
+      "end": 178
+     },
+     "rest": {
+      "text": "December 31, 2025.",
+      "start": 210,
+      "end": 228
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "may terminate for convenience on 30 days written notic … 5.2 Either party may terminate immediately",
+    "hit": null
+   },
+   {
+    "quote": "$240,000, invoiced monthly. 2.2 Invoices are",
+    "hit": {
+     "text": "$240,000, invoiced monthly.\n2.2 Invoices are",
+     "start": 443,
+     "end": 487,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Client shall pay Vendor a total fee of",
+      "start": 404,
+      "end": 442
+     },
+     "rest": {
+      "text": "payable within 30 days (Net 30).",
+      "start": 488,
+      "end": 520
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "MAY TERMINATE IMMEDIATELY FOR MATERIAL BREACH",
+    "hit": {
+     "text": "may terminate immediately for material breach",
+     "start": 1085,
+     "end": 1130,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "Either party",
+      "start": 1072,
+      "end": 1084
+     },
+     "rest": {
+      "text": "not cured\nwithin 15 days of notice.",
+      "start": 1131,
+      "end": 1166
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "Fees and Payment 2.1 Client ... further 12-month periods unless either party gives",
+    "hit": null
+   },
+   {
+    "quote": "months. 4.2 The cap does not apply … Either party",
+    "hit": {
+     "text": "months.\n4.2 The cap does not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party",
+     "start": 894,
+     "end": 1010,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "to Client's liability for IP infringement claims.\n5. Termination\n5.1",
+       "start": 929,
+       "end": 997
+      }
+     ],
+     "lead": {
+      "text": "Vendor's total liability is capped at fees paid in the preceding 3",
+      "start": 827,
+      "end": 893
+     },
+     "rest": {
+      "text": "may terminate for convenience on 30 days written notice.",
+      "start": 1011,
+      "end": 1067
+     },
+     "turns": [
+      "5",
+      "5.1"
+     ]
+    }
+   },
+   {
+    "quote": "RENEWS AUTOMATICALLY FOR FURTHER",
+    "hit": {
+     "text": "renews automatically for further",
+     "start": 236,
+     "end": 268,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It",
+      "start": 233,
+      "end": 235
+     },
+     "rest": {
+      "text": "12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 269,
+      "end": 379
+     },
+     "turns": [
+      "unless",
+      "at least"
+     ]
+    }
+   },
+   {
+    "quote": "is received. 3.2 An … automatically if",
+    "hit": null
+   },
+   {
+    "quote": "property ... 3. Intellectual Property 3.1 All deliverables",
+    "hit": null
+   },
+   {
+    "quote": "Y EVENTS BEYOND ITS CONTROL, INCLUDING",
+    "hit": null
+   },
+   {
+    "quote": "to 10% per year o … [Page",
+    "hit": null
+   },
+   {
+    "quote": "payable within 30 days (Net 30). 2.3 Vendor may",
+    "hit": {
+     "text": "payable within 30 days (Net 30).\n2.3 Vendor may",
+     "start": 488,
+     "end": 535,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Invoices are",
+      "start": 475,
+      "end": 487
+     },
+     "rest": {
+      "text": "increase its rates by up to 10% per year on 14 days notice.",
+      "start": 536,
+      "end": 595
+     },
+     "turns": [
+      "up to"
+     ]
+    }
+   },
+   {
+    "quote": "between Acme Corp (\"Client\") and Northwind … (\"Vendor\").",
+    "hit": {
+     "text": "between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+     "start": 77,
+     "end": 144,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "Software Ltd",
+       "start": 120,
+       "end": 132
+      }
+     ],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025",
+      "start": 0,
+      "end": 76
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "may increase its rates",
+    "hit": {
+     "text": "may increase its rates",
+     "start": 532,
+     "end": 554,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor",
+      "start": 525,
+      "end": 531
+     },
+     "rest": {
+      "text": "by up to 10% per year on 14 days notice.",
+      "start": 555,
+      "end": 595
+     },
+     "turns": [
+      "up to"
+     ]
+    }
+   },
+   {
+    "quote": "and ends on",
+    "hit": {
+     "text": "and ends on",
+     "start": 198,
+     "end": 209,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "This Agreement starts on January 1, 2025",
+      "start": 157,
+      "end": 197
+     },
+     "rest": {
+      "text": "December 31, 2025.",
+      "start": 210,
+      "end": 228
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "December 31, 2025. 1.2 … for further 12-month periods",
+    "hit": {
+     "text": "December 31, 2025.\n1.2 It renews automatically for further 12-month periods",
+     "start": 210,
+     "end": 285,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "It renews automatically",
+       "start": 233,
+       "end": 256
+      }
+     ],
+     "lead": {
+      "text": "This Agreement starts on January 1, 2025 and ends on",
+      "start": 157,
+      "end": 209
+     },
+     "rest": {
+      "text": "unless either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 286,
+      "end": 379
+     },
+     "turns": [
+      "unless",
+      "at least"
+     ]
+    }
+   },
+   {
+    "quote": "____________ Signed for Northwind:",
+    "hit": {
+     "text": "____________ Signed for Northwind:",
+     "start": 1420,
+     "end": 1454,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Signed for Acme Corp:",
+      "start": 1398,
+      "end": 1419
+     },
+     "rest": {
+      "text": "____________",
+      "start": 1455,
+      "end": 1467
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "at least 30 days",
+    "hit": {
+     "text": "at least 30 days",
+     "start": 327,
+     "end": 343,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless either party\ngives written notice",
+      "start": 233,
+      "end": 326
+     },
+     "rest": {
+      "text": "before the end of the current term.",
+      "start": 344,
+      "end": 379
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "delays caused by events beyond its ... 3] 6. Force Majeure 6.1 Neither party",
+    "hit": null
+   },
+   {
+    "quote": " ENDS ON DECEMBER 31, 2025. 1.2",
+    "hit": {
+     "text": "ends on December 31, 2025.\n1.2",
+     "start": 202,
+     "end": 232,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "This Agreement starts on January 1, 2025 and",
+      "start": 157,
+      "end": 201
+     },
+     "rest": {
+      "text": "It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 233,
+      "end": 379
+     },
+     "turns": [
+      "unless",
+      "at least"
+     ]
+    }
+   },
+   {
+    "quote": "2. Fees and Payment … a total fee of $240,000,",
+    "hit": {
+     "text": "2. Fees and Payment\n2.1 Client shall pay Vendor a total fee of $240,000,",
+     "start": 380,
+     "end": 452,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "2.1 Client shall pay Vendor",
+       "start": 400,
+       "end": 427
+      }
+     ],
+     "lead": null,
+     "rest": {
+      "text": "invoiced monthly.",
+      "start": 453,
+      "end": 470
+     },
+     "turns": [
+      "2.1"
+     ]
+    }
+   },
+   {
+    "quote": "not apply to Client's liability … 5. Termination 5.1 Either party",
+    "hit": {
+     "text": "not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party",
+     "start": 919,
+     "end": 1010,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "for IP infringement claims.",
+       "start": 951,
+       "end": 978
+      }
+     ],
+     "lead": {
+      "text": "The cap does",
+      "start": 906,
+      "end": 918
+     },
+     "rest": {
+      "text": "may terminate for convenience on 30 days written notice.",
+      "start": 1011,
+      "end": 1067
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "monthly. 2.2 Invoices are payable within 30 … 10% per year on 14 days",
+    "hit": {
+     "text": "monthly.\n2.2 Invoices are payable within 30 days (Net 30).\n2.3 Vendor may increase its rates by up to 10% per year on 14 days",
+     "start": 462,
+     "end": 587,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "days (Net 30).\n2.3 Vendor may increase its rates by up to",
+       "start": 506,
+       "end": 563
+      }
+     ],
+     "lead": {
+      "text": "Client shall pay Vendor a total fee of $240,000, invoiced",
+      "start": 404,
+      "end": 461
+     },
+     "rest": {
+      "text": "notice.",
+      "start": 588,
+      "end": 595
+     },
+     "turns": [
+      "up to",
+      "30",
+      "2.3"
+     ]
+    }
+   },
+   {
+    "quote": "capped at fees paid in the preceding 3 months.",
+    "hit": {
+     "text": "capped at fees paid in the preceding 3 months.",
+     "start": 855,
+     "end": 901,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor's total liability is",
+      "start": 827,
+      "end": 854
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "liability for IP infringement",
+    "hit": {
+     "text": "liability for IP infringement",
+     "start": 941,
+     "end": 970,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "The cap does not apply to Client's",
+      "start": 906,
+      "end": 940
+     },
+     "rest": {
+      "text": "claims.",
+      "start": 971,
+      "end": 978
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "written ... liability for IP infringement claims.",
+    "hit": null
+   },
+   {
+    "quote": "invoiced monthly. 2.2 Invoice … may increase its rates by up",
+    "hit": null
+   },
+   {
+    "quote": "received. 3.2 Any interim licence terminates automatically if",
+    "hit": {
+     "text": "received.\n3.2 Any interim licence terminates automatically if",
+     "start": 704,
+     "end": 765,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "All deliverables remain the property of Vendor until full payment is",
+      "start": 635,
+      "end": 703
+     },
+     "rest": {
+      "text": "an invoice is unpaid for\nmore than 14 days.",
+      "start": 766,
+      "end": 809
+     },
+     "turns": [
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "14 days notice. [Page 2] 3. Intellectual",
+    "hit": null
+   },
+   {
+    "quote": "Vendor may increase i … Intellectual",
+    "hit": null
+   },
+   {
+    "quote": "1.2 ... Agreement starts",
+    "hit": null
+   },
+   {
+    "quote": "31, 2025. 1.2 It renews automatically ... Ltd (\"Vendor\"). 1. Term 1.1 This",
+    "hit": null
+   },
+   {
+    "quote": "are payable within 3 … days (Net 30). 2.3",
+    "hit": null
+   },
+   {
+    "quote": "6. ... terminate immediately for material breach",
+    "hit": null
+   },
+   {
+    "quote": "5. Termination 5.1 Eith … written notice. 5.2 Either party may",
+    "hit": null
+   },
+   {
+    "quote": "____________ ... by the laws of the State of",
+    "hit": null
+   },
+   {
+    "quote": "gives written notice … least 30 days before",
+    "hit": {
+     "text": "gives written notice at least 30 days before",
+     "start": 306,
+     "end": 350,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "at",
+       "start": 327,
+       "end": 329
+      }
+     ],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless either party",
+      "start": 233,
+      "end": 305
+     },
+     "rest": {
+      "text": "the end of the current term.",
+      "start": 351,
+      "end": 379
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "for IP infringement claims. 5. ... the preceding",
+    "hit": null
+   },
+   {
+    "quote": "7.1 This Agreement … by the laws of the State",
+    "hit": {
+     "text": "7.1 This Agreement is governed by the laws of the State",
+     "start": 1324,
+     "end": 1379,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "is governed",
+       "start": 1343,
+       "end": 1354
+      }
+     ],
+     "lead": {
+      "text": "Governing Law",
+      "start": 1310,
+      "end": 1323
+     },
+     "rest": {
+      "text": "of Delaware, USA.",
+      "start": 1380,
+      "end": 1397
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "RE PAYABLE WITHIN 30",
+    "hit": null
+   },
+   {
+    "quote": "14 days notice. [Page 2] 3. Intellectual Property 3.1 … deliverables remain the",
+    "hit": null
+   },
+   {
+    "quote": "for further 12-month periods unless",
+    "hit": {
+     "text": "for further 12-month periods unless",
+     "start": 257,
+     "end": 292,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It renews automatically",
+      "start": 233,
+      "end": 256
+     },
+     "rest": {
+      "text": "either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 293,
+      "end": 379
+     },
+     "turns": [
+      "at least"
+     ]
+    }
+   },
+   {
+    "quote": "deliverables remain … automatically if an invoice is unpaid",
+    "hit": {
+     "text": "deliverables remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an invoice is unpaid",
+     "start": 639,
+     "end": 786,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "the property of Vendor until full payment is received.\n3.2 Any interim licence terminates",
+       "start": 659,
+       "end": 748
+      }
+     ],
+     "lead": {
+      "text": "All",
+      "start": 635,
+      "end": 638
+     },
+     "rest": {
+      "text": "for\nmore than 14 days.",
+      "start": 787,
+      "end": 809
+     },
+     "turns": [
+      "until",
+      "3.2"
+     ]
+    }
+   },
+   {
+    "quote": "for IP infringement claims. 5. Termination",
+    "hit": {
+     "text": "for IP infringement claims.\n5. Termination",
+     "start": 951,
+     "end": 993,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "The cap does not apply to Client's liability",
+      "start": 906,
+      "end": 950
+     },
+     "rest": null,
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "NTELLECTUAL PROPERTY 3.1 ALL DELIVERABLES REMAIN THE PROPERTY OF",
+    "hit": null
+   },
+   {
+    "quote": "its control, ... Neither party is liable for delays",
+    "hit": null
+   },
+   {
+    "quote": "Client sh … Invoices are payable within 30",
+    "hit": null
+   },
+   {
+    "quote": "Term 1.1 This Agreement starts on January … further 12-month periods",
+    "hit": {
+     "text": "Term\n1.1 This Agreement starts on January 1, 2025 and ends on December 31, 2025.\n1.2 It renews automatically for further 12-month periods",
+     "start": 148,
+     "end": 285,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "1, 2025 and ends on December 31, 2025.\n1.2 It renews automatically for",
+       "start": 190,
+       "end": 260
+      }
+     ],
+     "lead": null,
+     "rest": {
+      "text": "unless either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 286,
+      "end": 379
+     },
+     "turns": [
+      "unless",
+      "at least",
+      "1",
+      "2025",
+      "31",
+      "1.2"
+     ]
+    }
+   },
+   {
+    "quote": "remain the property of Vendor until full payment is … licence terminates automatically if an",
+    "hit": {
+     "text": "remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an",
+     "start": 652,
+     "end": 768,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "received.\n3.2 Any interim",
+       "start": 704,
+       "end": 729
+      }
+     ],
+     "lead": {
+      "text": "All deliverables",
+      "start": 635,
+      "end": 651
+     },
+     "rest": {
+      "text": "invoice is unpaid for\nmore than 14 days.",
+      "start": 769,
+      "end": 809
+     },
+     "turns": [
+      "3.2"
+     ]
+    }
+   },
+   {
+    "quote": "governed by the laws … Northwind: ____________",
+    "hit": {
+     "text": "governed by the laws of the State of Delaware, USA.\nSigned for Acme Corp: ____________ Signed for Northwind: ____________",
+     "start": 1346,
+     "end": 1467,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "of the State of Delaware, USA.\nSigned for Acme Corp: ____________ Signed for",
+       "start": 1367,
+       "end": 1443
+      }
+     ],
+     "lead": {
+      "text": "This Agreement is",
+      "start": 1328,
+      "end": 1345
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "immediately for ... party may terminate for convenience",
+    "hit": null
+   },
+   {
+    "quote": "January 1, 2025 between Acme Corp",
+    "hit": {
+     "text": "January 1, 2025 between Acme Corp",
+     "start": 61,
+     "end": 94,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on",
+      "start": 0,
+      "end": 60
+     },
+     "rest": {
+      "text": "(\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+      "start": 95,
+      "end": 144
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "party is liable for delays … its control, including adverse",
+    "hit": {
+     "text": "party is liable for delays caused by events beyond its control,\nincluding adverse",
+     "start": 1206,
+     "end": 1287,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [
+      {
+       "text": "caused by events beyond",
+       "start": 1233,
+       "end": 1256
+      }
+     ],
+     "lead": {
+      "text": "Neither",
+      "start": 1198,
+      "end": 1205
+     },
+     "rest": {
+      "text": "market conditions.",
+      "start": 1288,
+      "end": 1306
+     },
+     "turns": [
+      "neither"
+     ]
+    }
+   },
+   {
+    "quote": "Corp (\"Client\") and ... made on January 1, 2025 between",
+    "hit": null
+   },
+   {
+    "quote": "7. Governing Law 7.1 This Agreement is",
+    "hit": {
+     "text": "7. Governing Law\n7.1 This Agreement is",
+     "start": 1307,
+     "end": 1345,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "governed by the laws of the State of Delaware, USA.",
+      "start": 1346,
+      "end": 1397
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "[Page 3] 6. Force Majeure 6.1 Neither party is … control, including adverse market conditions.",
+    "hit": null
+   },
+   {
+    "quote": "Any interim licence terminates automatically if an … 14",
+    "hit": {
+     "text": "Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14",
+     "start": 718,
+     "end": 803,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "invoice is unpaid for\nmore than",
+       "start": 769,
+       "end": 800
+      }
+     ],
+     "lead": null,
+     "rest": {
+      "text": "days.",
+      "start": 804,
+      "end": 809
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "Property 3.1 All deliverables remain the propert … Any interim licence terminates automatically",
+    "hit": null
+   },
+   {
+    "quote": "may terminate for convenience on  … may terminate immediately for material",
+    "hit": {
+     "text": "may terminate for convenience on 30 days written notice.\n5.2 Either party may terminate immediately for material",
+     "start": 1011,
+     "end": 1123,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "30 days written notice.\n5.2 Either party",
+       "start": 1044,
+       "end": 1084
+      }
+     ],
+     "lead": {
+      "text": "Either party",
+      "start": 998,
+      "end": 1010
+     },
+     "rest": {
+      "text": "breach not cured\nwithin 15 days of notice.",
+      "start": 1124,
+      "end": 1166
+     },
+     "turns": [
+      "not",
+      "30",
+      "5.2"
+     ]
+    }
+   },
+   {
+    "quote": "either party gives written notice at least … 2.1 Client shall pay",
+    "hit": {
+     "text": "either party\ngives written notice at least 30 days before the end of the current term.\n2. Fees and Payment\n2.1 Client shall pay",
+     "start": 293,
+     "end": 420,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "30 days before the end of the current term.\n2. Fees and Payment",
+       "start": 336,
+       "end": 399
+      }
+     ],
+     "lead": {
+      "text": "It renews automatically for further 12-month periods unless",
+      "start": 233,
+      "end": 292
+     },
+     "rest": {
+      "text": "Vendor a total fee of $240,000, invoiced monthly.",
+      "start": 421,
+      "end": 470
+     },
+     "turns": [
+      "unless",
+      "30",
+      "2"
+     ]
+    }
+   },
+   {
+    "quote": "is liable for delays caused by even … 7.1",
+    "hit": null
+   },
+   {
+    "quote": "1.1 This Agreement starts on January 1, 2025",
+    "hit": {
+     "text": "1.1 This Agreement starts on January 1, 2025",
+     "start": 153,
+     "end": 197,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Term",
+      "start": 148,
+      "end": 152
+     },
+     "rest": {
+      "text": "and ends on December 31, 2025.",
+      "start": 198,
+      "end": 228
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "14 DAYS NOTICE. [PAGE 2] 3.",
+    "hit": null
+   },
+   {
+    "quote": "terminates automatically if an invoi … is",
+    "hit": null
+   },
+   {
+    "quote": "the curren … term. 2. Fees and",
+    "hit": null
+   },
+   {
+    "quote": "on December 31, 2025. 1.2 ... on January 1, 2025 and",
+    "hit": null
+   },
+   {
+    "quote": "on ... 30 days (Net 30). 2.3 Vendor may increase its",
+    "hit": null
+   },
+   {
+    "quote": "Signed for Acme Corp: ____________ Signed for Northwind: ____________ … ____________",
+    "hit": null
+   },
+   {
+    "quote": "All deliverables remain the ... notice. [Page 2] 3. Intellectual",
+    "hit": null
+   },
+   {
+    "quote": "SIGNED FOR ACME CORP: ____________",
+    "hit": {
+     "text": "Signed for Acme Corp: ____________",
+     "start": 1398,
+     "end": 1432,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "Signed for Northwind: ____________",
+      "start": 1433,
+      "end": 1467
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "DAYS NOTICE. [PAGE 2]",
+    "hit": null
+   },
+   {
+    "quote": "2.1 Client shall pay Vendo … 30 days (Net 30). 2.3",
+    "hit": null
+   },
+   {
+    "quote": " PER YEAR ON 14 DAYS",
+    "hit": {
+     "text": "per year on 14 days",
+     "start": 568,
+     "end": 587,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor may increase its rates by up to 10%",
+      "start": 525,
+      "end": 567
+     },
+     "rest": {
+      "text": "notice.",
+      "start": 588,
+      "end": 595
+     },
+     "turns": [
+      "up to"
+     ]
+    }
+   },
+   {
+    "quote": "for convenience … Either party may terminate immediately for",
+    "hit": {
+     "text": "for convenience on 30 days written notice.\n5.2 Either party may terminate immediately for",
+     "start": 1025,
+     "end": 1114,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "on 30 days written notice.\n5.2",
+       "start": 1041,
+       "end": 1071
+      }
+     ],
+     "lead": {
+      "text": "Either party may terminate",
+      "start": 998,
+      "end": 1024
+     },
+     "rest": {
+      "text": "material breach not cured\nwithin 15 days of notice.",
+      "start": 1115,
+      "end": 1166
+     },
+     "turns": [
+      "not",
+      "30",
+      "5.2"
+     ]
+    }
+   },
+   {
+    "quote": "UARY 1, 2025 BETWEEN ACME CORP (\"CLIENT\") AND NORTHWIND",
+    "hit": null
+   },
+   {
+    "quote": "[Page 1] MASTER SERVI … and",
+    "hit": null
+   },
+   {
+    "quote": "January 1,",
+    "hit": {
+     "text": "January 1,",
+     "start": 61,
+     "end": 71,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on",
+      "start": 0,
+      "end": 60
+     },
+     "rest": {
+      "text": "2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+      "start": 72,
+      "end": 144
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "periods unless either party gives written … term. 2. Fees and Payment",
+    "hit": {
+     "text": "periods unless either party\ngives written notice at least 30 days before the end of the current term.\n2. Fees and Payment",
+     "start": 278,
+     "end": 399,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "notice at least 30 days before the end of the current",
+       "start": 320,
+       "end": 373
+      }
+     ],
+     "lead": {
+      "text": "It renews automatically for further 12-month",
+      "start": 233,
+      "end": 277
+     },
+     "rest": null,
+     "turns": [
+      "at least",
+      "30"
+     ]
+    }
+   },
+   {
+    "quote": "paid in the preceding ... days. 4. Liability 4.1 Vendor's total",
+    "hit": null
+   },
+   {
+    "quote": "months. 4.2 The cap does n … 5.",
+    "hit": null
+   },
+   {
+    "quote": "to 10% per year on 14 days … remain the property",
+    "hit": {
+     "text": "to 10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property",
+     "start": 561,
+     "end": 671,
+     "page": 1,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables",
+       "start": 588,
+       "end": 651
+      }
+     ],
+     "lead": {
+      "text": "Vendor may increase its rates by up",
+      "start": 525,
+      "end": 560
+     },
+     "rest": {
+      "text": "of Vendor until full payment is received.",
+      "start": 672,
+      "end": 713
+     },
+     "turns": [
+      "until",
+      "3",
+      "3.1"
+     ]
+    }
+   },
+   {
+    "quote": "____________ ... Corp: ____________ Signed for Northwind: ____________",
+    "hit": null
+   },
+   {
+    "quote": "payable within 30 days (Net 30). ... current term. 2. Fees and Payment 2.1 Client shall",
+    "hit": null
+   },
+   {
+    "quote": "full payment is",
+    "hit": {
+     "text": "full payment is",
+     "start": 688,
+     "end": 703,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "All deliverables remain the property of Vendor until",
+      "start": 635,
+      "end": 687
+     },
+     "rest": {
+      "text": "received.",
+      "start": 704,
+      "end": 713
+     },
+     "turns": [
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "invoice is ... received. 3.2 Any interim licence terminates automatically",
+    "hit": null
+   },
+   {
+    "quote": "AYS OF NOTICE.",
+    "hit": null
+   },
+   {
+    "quote": "liability is capped … apply to Client's liability for IP",
+    "hit": {
+     "text": "liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not apply to Client's liability for IP",
+     "start": 842,
+     "end": 957,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "at fees paid in the preceding 3 months.\n4.2 The cap does not",
+       "start": 862,
+       "end": 922
+      }
+     ],
+     "lead": {
+      "text": "Vendor's total",
+      "start": 827,
+      "end": 841
+     },
+     "rest": {
+      "text": "infringement claims.",
+      "start": 958,
+      "end": 978
+     },
+     "turns": [
+      "not",
+      "3",
+      "4.2"
+     ]
+    }
+   },
+   {
+    "quote": "invoice is unpa … for",
+    "hit": null
+   },
+   {
+    "quote": "MASTER SERVICES AGREEMENT … This Agreement is made on",
+    "hit": {
+     "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on",
+     "start": 9,
+     "end": 60,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "January 1, 2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+      "start": 61,
+      "end": 144
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "starts on January 1, 2025 … 1.2 It renews automatically",
+    "hit": {
+     "text": "starts on January 1, 2025 and ends on December 31, 2025.\n1.2 It renews automatically",
+     "start": 172,
+     "end": 256,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "and ends on December 31, 2025.",
+       "start": 198,
+       "end": 228
+      }
+     ],
+     "lead": {
+      "text": "This Agreement",
+      "start": 157,
+      "end": 171
+     },
+     "rest": {
+      "text": "for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.",
+      "start": 257,
+      "end": 379
+     },
+     "turns": [
+      "unless",
+      "at least",
+      "31",
+      "2025"
+     ]
+    }
+   },
+   {
+    "quote": "All deliverables remain the property … of Vendor until full",
+    "hit": {
+     "text": "All deliverables remain the property of Vendor until full",
+     "start": 635,
+     "end": 692,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "payment is received.",
+      "start": 693,
+      "end": 713
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "4.2 The cap ... for more than 14 days. 4. Liability 4.1 Vendor's",
+    "hit": null
+   },
+   {
+    "quote": "Agreement is made on January",
+    "hit": {
+     "text": "Agreement is made on January",
+     "start": 40,
+     "end": 68,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis",
+      "start": 0,
+      "end": 39
+     },
+     "rest": {
+      "text": "1, 2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+      "start": 69,
+      "end": 144
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "30 days",
+    "hit": null
+   },
+   {
+    "quote": "conditions. 7. Governing Law 7.1 ... caused by events beyond its control, including",
+    "hit": null
+   },
+   {
+    "quote": "Vendor until full payment is ... rates by up to 10% per year on 14",
+    "hit": null
+   },
+   {
+    "quote": "up to 1 … days notice.",
+    "hit": null
+   },
+   {
+    "quote": "the laws of the State o … ____________ Signed",
+    "hit": null
+   },
+   {
+    "quote": "S AGREEMENT STARTS ON",
+    "hit": null
+   },
+   {
+    "quote": "5.1 Either party may terminate for convenien … days written notice. 5.2 Either",
+    "hit": null
+   },
+   {
+    "quote": "FOR FURTHER 12-MONTH PERIODS UNLESS EITHER PARTY GIVES",
+    "hit": {
+     "text": "for further 12-month periods unless either party\ngives",
+     "start": 257,
+     "end": 311,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": {
+      "text": "It renews automatically",
+      "start": 233,
+      "end": 256
+     },
+     "rest": {
+      "text": "written notice at least 30 days before the end of the current term.",
+      "start": 312,
+      "end": 379
+     },
+     "turns": [
+      "at least"
+     ]
+    }
+   },
+   {
+    "quote": "licence ... is received. 3.2",
+    "hit": null
+   },
+   {
+    "quote": "Fees and Payment 2.1 Client shall ... unless either party gives written notice",
+    "hit": null
+   },
+   {
+    "quote": "to 10% per year on 14 … of",
+    "hit": {
+     "text": "to 10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property of",
+     "start": 561,
+     "end": 674,
+     "page": 1,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property",
+       "start": 583,
+       "end": 671
+      }
+     ],
+     "lead": {
+      "text": "Vendor may increase its rates by up",
+      "start": 525,
+      "end": 560
+     },
+     "rest": {
+      "text": "Vendor until full payment is received.",
+      "start": 675,
+      "end": 713
+     },
+     "turns": [
+      "until",
+      "3",
+      "3.1"
+     ]
+    }
+   },
+   {
+    "quote": "VENDOR'S TOTAL LIABILITY IS CAPPED",
+    "hit": {
+     "text": "Vendor's total liability is capped",
+     "start": 827,
+     "end": 861,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "at fees paid in the preceding 3 months.",
+      "start": 862,
+      "end": 901
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "CLAIMS. 5. TERMINATION 5.1 EITHER PARTY MAY TERMINATE FOR",
+    "hit": {
+     "text": "claims.\n5. Termination\n5.1 Either party may terminate for",
+     "start": 971,
+     "end": 1028,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "The cap does not apply to Client's liability for IP infringement",
+      "start": 906,
+      "end": 970
+     },
+     "rest": {
+      "text": "convenience on 30 days written notice.",
+      "start": 1029,
+      "end": 1067
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "[Page 1] MASTER SERVICES AGREEM … Agreement is made on",
+    "hit": null
+   },
+   {
+    "quote": "either ... January 1, 2025 and ends",
+    "hit": null
+   },
+   {
+    "quote": "____________ ... Signed for Northwind: ____________",
+    "hit": {
+     "text": "____________ Signed for Northwind: ____________",
+     "start": 1420,
+     "end": 1467,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": {
+      "text": "Signed for Acme Corp:",
+      "start": 1398,
+      "end": 1419
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "LAW 7.1",
+    "hit": null
+   }
+  ]
+ },
+ {
+  "text": "[Page 1]\nThe vendor may\n\n[Page 2]\nnot terminate. Fees rise by 1.5% a year.",
+  "checks": [
+   {
+    "quote": "not termina … year.",
+    "hit": null
+   },
+   {
+    "quote": " VENDOR",
+    "hit": null
+   },
+   {
+    "quote": "terminate. Fees rise by",
+    "hit": {
+     "text": "terminate. Fees rise by",
+     "start": 38,
+     "end": 61,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nThe vendor may\n\n[Page 2]\nnot",
+      "start": 0,
+      "end": 37
+     },
+     "rest": {
+      "text": "1.5% a year.",
+      "start": 62,
+      "end": 74
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "ENDOR MAY",
+    "hit": null
+   },
+   {
+    "quote": "2] NOT",
+    "hit": null
+   },
+   {
+    "quote": "MAY [PAGE 2] NOT",
+    "hit": null
+   },
+   {
+    "quote": "may [Page  … rise by",
+    "hit": null
+   },
+   {
+    "quote": "vendor may [Page 2] not terminate. Fees rise … year.",
+    "hit": null
+   },
+   {
+    "quote": "year. ... year.",
+    "hit": null
+   },
+   {
+    "quote": "year. ... [Page 1]",
+    "hit": null
+   },
+   {
+    "quote": " VENDOR MAY [PAGE",
+    "hit": null
+   },
+   {
+    "quote": "AGE 2] NOT TERMINATE.",
+    "hit": null
+   },
+   {
+    "quote": "not terminate. Fees",
+    "hit": {
+     "text": "not terminate. Fees",
+     "start": 34,
+     "end": 53,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nThe vendor may\n\n[Page 2]",
+      "start": 0,
+      "end": 33
+     },
+     "rest": {
+      "text": "rise by 1.5% a year.",
+      "start": 54,
+      "end": 74
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "may [Page 2] … Fees rise by 1.5% a",
+    "hit": null
+   },
+   {
+    "quote": "year. ... year.",
+    "hit": null
+   },
+   {
+    "quote": "[Page 1] The vend … year.",
+    "hit": null
+   },
+   {
+    "quote": "2] not terminate. Fees … year.",
+    "hit": null
+   },
+   {
+    "quote": "year. ... Fees rise by 1.5% a",
+    "hit": null
+   },
+   {
+    "quote": "vendor may [Page",
+    "hit": null
+   },
+   {
+    "quote": "year. ... [Page 1] The vendor may",
+    "hit": null
+   },
+   {
+    "quote": "a year. … year.",
+    "hit": null
+   },
+   {
+    "quote": "[Page  … 1.5%",
+    "hit": null
+   },
+   {
+    "quote": "[Page 1] The vendor ma … year.",
+    "hit": null
+   },
+   {
+    "quote": "vendor may … year.",
+    "hit": {
+     "text": "vendor may\n\n[Page 2]\nnot terminate. Fees rise by 1.5% a year.",
+     "start": 13,
+     "end": 74,
+     "page": 1,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "[Page 2]\nnot terminate. Fees rise by 1.5% a",
+       "start": 25,
+       "end": 68
+      }
+     ],
+     "lead": {
+      "text": "[Page 1]\nThe",
+      "start": 0,
+      "end": 12
+     },
+     "rest": null,
+     "turns": [
+      "not",
+      "1.5%"
+     ]
+    }
+   },
+   {
+    "quote": "not terminate. Fees rise by 1.5% a year. … year.",
+    "hit": null
+   },
+   {
+    "quote": "terminate. Fees rise by 1.5% … year.",
+    "hit": {
+     "text": "terminate. Fees rise by 1.5% a year.",
+     "start": 38,
+     "end": 74,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [
+      {
+       "text": "a",
+       "start": 67,
+       "end": 68
+      }
+     ],
+     "lead": {
+      "text": "[Page 1]\nThe vendor may\n\n[Page 2]\nnot",
+      "start": 0,
+      "end": 37
+     },
+     "rest": null,
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "not terminate. Fees rise by 1.5% a",
+    "hit": {
+     "text": "not terminate. Fees rise by 1.5% a",
+     "start": 34,
+     "end": 68,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": {
+      "text": "[Page 1]\nThe vendor may\n\n[Page 2]",
+      "start": 0,
+      "end": 33
+     },
+     "rest": {
+      "text": "year.",
+      "start": 69,
+      "end": 74
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "1.5% a year. … year.",
+    "hit": null
+   },
+   {
+    "quote": "rise by",
+    "hit": null
+   },
+   {
+    "quote": "[Page 2] not terminate. Fees rise by 1 … a year.",
+    "hit": null
+   },
+   {
+    "quote": "[Page 2]  … by 1.5% a year.",
+    "hit": null
+   },
+   {
+    "quote": "[PAGE 2] NOT TERMINATE.",
+    "hit": null
+   },
+   {
+    "quote": "year. ... [Page 2] not terminate.",
+    "hit": null
+   },
+   {
+    "quote": "[Page 2] not terminate. Fees rise … year.",
+    "hit": null
+   },
+   {
+    "quote": "a year.",
+    "hit": null
+   },
+   {
+    "quote": "vendor may [Page 2] not terminate. Fees rise",
+    "hit": null
+   },
+   {
+    "quote": "[Page … a year.",
+    "hit": null
+   },
+   {
+    "quote": "a yea … year.",
+    "hit": null
+   },
+   {
+    "quote": "by ... The vendor may [Page 2] not terminate.",
+    "hit": null
+   },
+   {
+    "quote": "1] The vendor",
+    "hit": null
+   }
+  ]
+ },
+ {
+  "text": "Vendor grants a non-\nexclusive licence. “Losses” exclude $1,240,000 or -5% drift.",
+  "checks": [
+   {
+    "quote": "ON- EXCLUSIVE LICENCE. “LOSSES” EXCLUDE",
+    "hit": null
+   },
+   {
+    "quote": "Vendor grants a non- exclusive licence. “Losses” exclude $1,240,000 … or -5%",
+    "hit": {
+     "text": "Vendor grants a non-\nexclusive licence. “Losses” exclude $1,240,000 or -5%",
+     "start": 0,
+     "end": 74,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "drift.",
+      "start": 75,
+      "end": 81
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "licence. “Losse … drift.",
+    "hit": null
+   },
+   {
+    "quote": "-5% drift.",
+    "hit": {
+     "text": "-5% drift.",
+     "start": 71,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "“Losses” exclude $1,240,000 or",
+      "start": 40,
+      "end": 70
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "drift. ... exclusive licence. “Losses” exclude $1,240,000 or -5% drift.",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... non- exclusive",
+    "hit": null
+   },
+   {
+    "quote": "“Losses” exclude $1,240,000 or",
+    "hit": {
+     "text": "Losses” exclude $1,240,000 or",
+     "start": 41,
+     "end": 70,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "-5% drift.",
+      "start": 71,
+      "end": 81
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "licence. “Losses” exclude $1,240,000",
+    "hit": {
+     "text": "licence. “Losses” exclude $1,240,000",
+     "start": 31,
+     "end": 67,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor grants a non-\nexclusive",
+      "start": 0,
+      "end": 30
+     },
+     "rest": {
+      "text": "or -5% drift.",
+      "start": 68,
+      "end": 81
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "LUDE $1,240,000 OR -5% DRIFT.",
+    "hit": null
+   },
+   {
+    "quote": "licence. “Losses” exclude $1,240,000 or -5% drif … drift.",
+    "hit": null
+   },
+   {
+    "quote": "or -5% drift. … drift.",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... exclusive licence. “Losses” exclude",
+    "hit": null
+   },
+   {
+    "quote": "grant … drift.",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... grants a non- exclusive licence. “Losses”",
+    "hit": null
+   },
+   {
+    "quote": "or -5% drif … drift.",
+    "hit": null
+   },
+   {
+    "quote": "-5% drift.",
+    "hit": {
+     "text": "-5% drift.",
+     "start": 71,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "“Losses” exclude $1,240,000 or",
+      "start": 40,
+      "end": 70
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "exclude $1,240,000 or -5% drift.",
+    "hit": {
+     "text": "exclude $1,240,000 or -5% drift.",
+     "start": 49,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "“Losses”",
+      "start": 40,
+      "end": 48
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "CENCE. “LOSSES” EXCLUDE $1,240,000 OR",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... or -5% drift.",
+    "hit": null
+   },
+   {
+    "quote": "non- exclusive licence. “Losses” exclude $1,240,000 o … drift.",
+    "hit": null
+   },
+   {
+    "quote": "-5% drift … drift.",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... drift.",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... “Losses” exclude $1,240,000 or",
+    "hit": null
+   },
+   {
+    "quote": "Vendor grants … drift.",
+    "hit": {
+     "text": "Vendor grants a non-\nexclusive licence. “Losses” exclude $1,240,000 or -5% drift.",
+     "start": 0,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "a non-\nexclusive licence. “Losses” exclude $1,240,000 or -5%",
+       "start": 14,
+       "end": 74
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": [
+      "$1,240,000",
+      "5%"
+     ]
+    }
+   },
+   {
+    "quote": "exclusive licence. “Losses” exclude $1,240,000  … drift.",
+    "hit": null
+   },
+   {
+    "quote": "$1,240,000 or -5% drif … drift.",
+    "hit": null
+   },
+   {
+    "quote": "non- exclusive licence. “Losses” exclude",
+    "hit": {
+     "text": "non-\nexclusive licence. “Losses” exclude",
+     "start": 16,
+     "end": 56,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor grants a",
+      "start": 0,
+      "end": 15
+     },
+     "rest": {
+      "text": "$1,240,000 or -5% drift.",
+      "start": 57,
+      "end": 81
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": " -5% DRIFT.",
+    "hit": {
+     "text": "-5% drift.",
+     "start": 71,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "“Losses” exclude $1,240,000 or",
+      "start": 40,
+      "end": 70
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "-5% dri … drift.",
+    "hit": null
+   },
+   {
+    "quote": "-5% drift. ... exclude $1,240,000",
+    "hit": null
+   },
+   {
+    "quote": "“Losses” exclude $1,240,000 or … drift.",
+    "hit": {
+     "text": "Losses” exclude $1,240,000 or -5% drift.",
+     "start": 41,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "-5%",
+       "start": 71,
+       "end": 74
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": [
+      "5%"
+     ]
+    }
+   },
+   {
+    "quote": "non- exclusive licence. “Losses” exclude $1,240,000  … -5% drift.",
+    "hit": {
+     "text": "non-\nexclusive licence. “Losses” exclude $1,240,000 or -5% drift.",
+     "start": 16,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "or",
+       "start": 68,
+       "end": 70
+      }
+     ],
+     "lead": {
+      "text": "Vendor grants a",
+      "start": 0,
+      "end": 15
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "licence. “Losses” exclude $1,240,000 or -5% drift. … drift.",
+    "hit": null
+   },
+   {
+    "quote": "licence. “Losses” exclude $1,240,000 or -5%",
+    "hit": {
+     "text": "licence. “Losses” exclude $1,240,000 or -5%",
+     "start": 31,
+     "end": 74,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Vendor grants a non-\nexclusive",
+      "start": 0,
+      "end": 30
+     },
+     "rest": {
+      "text": "drift.",
+      "start": 75,
+      "end": 81
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "drift.",
+    "hit": null
+   },
+   {
+    "quote": "exclusive licence. “Losses” exclude",
+    "hit": null
+   },
+   {
+    "quote": "NTS A NON- EXCLUSIVE LICENCE. “LOSSES”",
+    "hit": null
+   },
+   {
+    "quote": "licence. “Losses … drift.",
+    "hit": {
+     "text": "licence. “Losses” exclude $1,240,000 or -5% drift.",
+     "start": 31,
+     "end": 81,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "” exclude $1,240,000 or -5%",
+       "start": 47,
+       "end": 74
+      }
+     ],
+     "lead": {
+      "text": "Vendor grants a non-\nexclusive",
+      "start": 0,
+      "end": 30
+     },
+     "rest": null,
+     "turns": [
+      "$1,240,000",
+      "5%"
+     ]
+    }
+   },
+   {
+    "quote": " -5%",
+    "hit": null
+   },
+   {
+    "quote": "drift. ... or -5%",
+    "hit": null
+   }
+  ]
+ },
+ {
+  "text": "📝 Straße rent is due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+  "checks": [
+   {
+    "quote": "(a) Größe counts. (b) Not thi … this.",
+    "hit": null
+   },
+   {
+    "quote": "(a) Größe counts. (b) No … this.",
+    "hit": null
+   },
+   {
+    "quote": "📝 STRASSE RENT IS DUE… MONTHLY, UNLESS WAIVED.",
+    "hit": {
+     "text": "📝 Straße rent is due… monthly, unless waived.",
+     "start": 0,
+     "end": 45,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "RÖSSE COUNTS. (B)",
+    "hit": null
+   },
+   {
+    "quote": "counts. (b)",
+    "hit": {
+     "text": "counts.\n(b)",
+     "start": 57,
+     "end": 68,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Größe",
+      "start": 51,
+      "end": 56
+     },
+     "rest": {
+      "text": "Not this.",
+      "start": 69,
+      "end": 78
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "📝 Straße",
+    "hit": {
+     "text": "📝 Straße",
+     "start": 0,
+     "end": 8,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "rent is due… monthly, unless waived.",
+      "start": 9,
+      "end": 45
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "counts. (b) Not ... is due… monthly, unless",
+    "hit": null
+   },
+   {
+    "quote": "is due… monthly, unless waived. (a) Größe",
+    "hit": {
+     "text": "is due… monthly, unless waived.\n\n(a) Größe",
+     "start": 14,
+     "end": 56,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent",
+      "start": 0,
+      "end": 13
+     },
+     "rest": {
+      "text": "counts.",
+      "start": 57,
+      "end": 64
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "GRÖSSE COUNTS. (B) NOT THIS.",
+    "hit": {
+     "text": "Größe counts.\n(b) Not this.",
+     "start": 51,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "this … this.",
+    "hit": null
+   },
+   {
+    "quote": "monthly, unless waived. (a) Größe counts. (b) No … this.",
+    "hit": null
+   },
+   {
+    "quote": "GRÖSSE COUNTS. (B) NOT THIS.",
+    "hit": {
+     "text": "Größe counts.\n(b) Not this.",
+     "start": 51,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "(b) Not th … this.",
+    "hit": null
+   },
+   {
+    "quote": "DUE… MONTHLY, UNLESS WAIVED. (A) GRÖSSE COUNTS. (B) NOT",
+    "hit": {
+     "text": "due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not",
+     "start": 17,
+     "end": 72,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent is",
+      "start": 0,
+      "end": 16
+     },
+     "rest": {
+      "text": "this.",
+      "start": 73,
+      "end": 78
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "due… monthly, unless waived. (a) Größe … this.",
+    "hit": {
+     "text": "due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 17,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "counts.\n(b) Not",
+       "start": 57,
+       "end": 72
+      }
+     ],
+     "lead": {
+      "text": "📝 Straße rent is",
+      "start": 0,
+      "end": 16
+     },
+     "rest": null,
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "this. ... Größe counts. (b)",
+    "hit": null
+   },
+   {
+    "quote": "STRASSE RENT IS DUE… MONTHLY,",
+    "hit": {
+     "text": "Straße rent is due… monthly,",
+     "start": 2,
+     "end": 30,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "unless waived.",
+      "start": 31,
+      "end": 45
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "counts. (b) Not th … this.",
+    "hit": null
+   },
+   {
+    "quote": "monthly, unless waived. (a … Größe counts. (b)",
+    "hit": {
+     "text": "monthly, unless waived.\n\n(a) Größe counts.\n(b)",
+     "start": 22,
+     "end": 68,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent is due…",
+      "start": 0,
+      "end": 21
+     },
+     "rest": {
+      "text": "Not this.",
+      "start": 69,
+      "end": 78
+     },
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "IVED. (A) GRÖSSE COUNTS. (B) NOT THIS.",
+    "hit": null
+   },
+   {
+    "quote": "(B) NOT THIS.",
+    "hit": {
+     "text": "(b) Not this.",
+     "start": 65,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "this. ... this.",
+    "hit": null
+   },
+   {
+    "quote": "DUE… MONTHLY, UNLESS WAIVED.",
+    "hit": {
+     "text": "due… monthly, unless waived.",
+     "start": 17,
+     "end": 45,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent is",
+      "start": 0,
+      "end": 16
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "this. ... is due…",
+    "hit": null
+   },
+   {
+    "quote": "unless waived. (a) … Not this.",
+    "hit": {
+     "text": "unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 31,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "Größe counts.\n(b)",
+       "start": 51,
+       "end": 68
+      }
+     ],
+     "lead": {
+      "text": "📝 Straße rent is due… monthly,",
+      "start": 0,
+      "end": 30
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "is due… monthly, unless waived. (a) Größe counts.",
+    "hit": {
+     "text": "is due… monthly, unless waived.\n\n(a) Größe counts.",
+     "start": 14,
+     "end": 64,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent",
+      "start": 0,
+      "end": 13
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "(a) Größe counts. (b) Not thi … this.",
+    "hit": null
+   },
+   {
+    "quote": "this. ... unless waived. (a) Größe counts. (b)",
+    "hit": null
+   },
+   {
+    "quote": "Not this. … this.",
+    "hit": null
+   },
+   {
+    "quote": "ESS WAIVED. (A) GRÖSSE COUNTS. (B) NOT THIS.",
+    "hit": null
+   },
+   {
+    "quote": "Straße rent is due… monthly, unless",
+    "hit": {
+     "text": "Straße rent is due… monthly, unless",
+     "start": 2,
+     "end": 37,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": null,
+     "rest": {
+      "text": "waived.",
+      "start": 38,
+      "end": 45
+     },
+     "turns": []
+    }
+   },
+   {
+    "quote": "Not thi … this.",
+    "hit": null
+   },
+   {
+    "quote": "due… monthly, unless waived. (a) Größe counts. (b) Not … this.",
+    "hit": {
+     "text": "due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 17,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent is",
+      "start": 0,
+      "end": 16
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": ") GRÖSSE COUNTS. (B) NOT THIS.",
+    "hit": {
+     "text": ") Größe counts.\n(b) Not this.",
+     "start": 49,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "(a",
+      "start": 47,
+      "end": 49
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "Straße rent is due… monthly, unless waived. … counts. (b) Not this.",
+    "hit": {
+     "text": "Straße rent is due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 2,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "(a) Größe",
+       "start": 47,
+       "end": 56
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "monthly, unless waived. (a) … this.",
+    "hit": {
+     "text": "monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 22,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "Größe counts.\n(b) Not",
+       "start": 51,
+       "end": 72
+      }
+     ],
+     "lead": {
+      "text": "📝 Straße rent is due…",
+      "start": 0,
+      "end": 21
+     },
+     "rest": null,
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "WAIVED. (A) GRÖSSE COUNTS. (B) NOT",
+    "hit": {
+     "text": "waived.\n\n(a) Größe counts.\n(b) Not",
+     "start": 38,
+     "end": 72,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "📝 Straße rent is due… monthly, unless",
+      "start": 0,
+      "end": 37
+     },
+     "rest": {
+      "text": "this.",
+      "start": 73,
+      "end": 78
+     },
+     "turns": [
+      "unless"
+     ]
+    }
+   },
+   {
+    "quote": "NTS. (B)",
+    "hit": null
+   },
+   {
+    "quote": "Straße rent is due… monthly, unless waived. (a) … this.",
+    "hit": {
+     "text": "Straße rent is due… monthly, unless waived.\n\n(a) Größe counts.\n(b) Not this.",
+     "start": 2,
+     "end": 78,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "Größe counts.\n(b) Not",
+       "start": 51,
+       "end": 72
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": [
+      "not"
+     ]
+    }
+   },
+   {
+    "quote": "this. ... (b) Not",
+    "hit": null
+   }
+  ]
+ },
+ {
+  "text": "Acme Ltd. may assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+  "checks": [
+   {
+    "quote": "2025. ... 9, no fee is owed until 3",
+    "hit": null
+   },
+   {
+    "quote": "fee is owed until 3 M … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "ED UNTIL 3 MAY 2025.",
+    "hit": null
+   },
+   {
+    "quote": "9, n … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "no fee is owed un … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "assign. Subject to clause 9, no fee is … 2025.",
+    "hit": {
+     "text": "assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+     "start": 14,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "owed until 3 May",
+       "start": 53,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Acme Ltd. may",
+      "start": 0,
+      "end": 13
+     },
+     "rest": null,
+     "turns": [
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "to clause 9, no fee is owed until 3 … 2025.",
+    "hit": {
+     "text": "to clause 9, no fee is owed until 3 May 2025.",
+     "start": 30,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "May",
+       "start": 66,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Subject",
+      "start": 22,
+      "end": 29
+     },
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "quote": "2025. … 2025.",
+    "hit": null
+   },
+   {
+    "quote": ". MAY ASSIGN. SUBJECT TO CLAUSE 9, NO FEE",
+    "hit": {
+     "text": ". may assign. Subject to clause 9, no fee",
+     "start": 8,
+     "end": 49,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Acme Ltd",
+      "start": 0,
+      "end": 8
+     },
+     "rest": {
+      "text": "is owed until 3 May 2025.",
+      "start": 50,
+      "end": 75
+     },
+     "turns": [
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "may assign. Subject to clause 9, no fee … 2025.",
+    "hit": {
+     "text": "may assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+     "start": 10,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "is owed until 3 May",
+       "start": 50,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Acme Ltd.",
+      "start": 0,
+      "end": 9
+     },
+     "rest": null,
+     "turns": [
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "2025. ... until 3 May 2025.",
+    "hit": null
+   },
+   {
+    "quote": "9, no fee is owed … 2025.",
+    "hit": {
+     "text": "9, no fee is owed until 3 May 2025.",
+     "start": 40,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "until 3 May",
+       "start": 58,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Subject to clause",
+      "start": 22,
+      "end": 39
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "AY 2025.",
+    "hit": null
+   },
+   {
+    "quote": ", NO",
+    "hit": null
+   },
+   {
+    "quote": "until 3 May 2025.",
+    "hit": {
+     "text": "until 3 May 2025.",
+     "start": 58,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed",
+      "start": 22,
+      "end": 57
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no"
+     ]
+    }
+   },
+   {
+    "quote": " MAY 2025.",
+    "hit": {
+     "text": "May 2025.",
+     "start": 66,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed until 3",
+      "start": 22,
+      "end": 65
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no",
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "until 3 May 2025.",
+    "hit": {
+     "text": "until 3 May 2025.",
+     "start": 58,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed",
+      "start": 22,
+      "end": 57
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no"
+     ]
+    }
+   },
+   {
+    "quote": "3 May 2025. … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "TIL 3 MAY 2025.",
+    "hit": null
+   },
+   {
+    "quote": "2025. ... no fee is owed until 3 May",
+    "hit": null
+   },
+   {
+    "quote": "no fe … 2025.",
+    "hit": null
+   },
+   {
+    "quote": " CLAUSE 9, NO FEE IS OWED UNTIL 3",
+    "hit": {
+     "text": "clause 9, no fee is owed until 3",
+     "start": 33,
+     "end": 65,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to",
+      "start": 22,
+      "end": 32
+     },
+     "rest": {
+      "text": "May 2025.",
+      "start": 66,
+      "end": 75
+     },
+     "turns": [
+      "subject to"
+     ]
+    }
+   },
+   {
+    "quote": "until 3 … 2025.",
+    "hit": {
+     "text": "until 3 May 2025.",
+     "start": 58,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "May",
+       "start": 66,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed",
+      "start": 22,
+      "end": 57
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no"
+     ]
+    }
+   },
+   {
+    "quote": "3 May 2025. ... Acme Ltd. may assign. Subject to",
+    "hit": null
+   },
+   {
+    "quote": "JECT TO CLAUSE",
+    "hit": null
+   },
+   {
+    "quote": "D. MAY ASSIGN. SUBJECT TO",
+    "hit": null
+   },
+   {
+    "quote": "3 MAY 2025.",
+    "hit": {
+     "text": "3 May 2025.",
+     "start": 64,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed until",
+      "start": 22,
+      "end": 63
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no",
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "9, no fee is owed until 3 May 2025.",
+    "hit": {
+     "text": "9, no fee is owed until 3 May 2025.",
+     "start": 40,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause",
+      "start": 22,
+      "end": 39
+     },
+     "rest": null,
+     "turns": [
+      "subject to"
+     ]
+    }
+   },
+   {
+    "quote": " 2025.",
+    "hit": null
+   },
+   {
+    "quote": "assign. Subject to clause 9, … 2025.",
+    "hit": {
+     "text": "assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+     "start": 14,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "no fee is owed until 3 May",
+       "start": 43,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Acme Ltd. may",
+      "start": 0,
+      "end": 13
+     },
+     "rest": null,
+     "turns": [
+      "no",
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "3 May 20 … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "may assign. Subject to clause 9, no … 2025.",
+    "hit": {
+     "text": "may assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+     "start": 10,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "fee is owed until 3 May",
+       "start": 46,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Acme Ltd.",
+      "start": 0,
+      "end": 9
+     },
+     "rest": null,
+     "turns": [
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "Ltd. may assign. Subject to clause 9, no  … May 2025.",
+    "hit": {
+     "text": "Ltd. may assign. Subject to clause 9, no fee is owed until 3 May 2025.",
+     "start": 5,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "fee is owed until 3",
+       "start": 46,
+       "end": 65
+      }
+     ],
+     "lead": {
+      "text": "Acme",
+      "start": 0,
+      "end": 4
+     },
+     "rest": null,
+     "turns": [
+      "until",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "3 May 2025.",
+    "hit": {
+     "text": "3 May 2025.",
+     "start": 64,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed until",
+      "start": 22,
+      "end": 63
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no",
+      "until"
+     ]
+    }
+   },
+   {
+    "quote": "until  … 2025.",
+    "hit": {
+     "text": "until 3 May 2025.",
+     "start": 58,
+     "end": 75,
+     "page": null,
+     "end_page": null,
+     "skipped": [
+      {
+       "text": "3 May",
+       "start": 64,
+       "end": 69
+      }
+     ],
+     "lead": {
+      "text": "Subject to clause 9, no fee is owed",
+      "start": 22,
+      "end": 57
+     },
+     "rest": null,
+     "turns": [
+      "subject to",
+      "no",
+      "3"
+     ]
+    }
+   },
+   {
+    "quote": "2025. … 2025.",
+    "hit": null
+   },
+   {
+    "quote": "no fee is owed ... Ltd. may assign. Subject to",
+    "hit": null
+   },
+   {
+    "quote": "25.",
+    "hit": null
+   },
+   {
+    "quote": "2025. ... no fee is owed until 3",
+    "hit": null
+   },
+   {
+    "quote": "2025. ... until 3 May 2025.",
+    "hit": null
+   }
+  ]
+ }
+]

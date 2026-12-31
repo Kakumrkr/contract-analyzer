@@ -39,7 +39,7 @@ async def lifespan(app):
         await asyncio.gather(task, return_exceptions=True)
 
 
-app = FastAPI(title="ContractAI", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="Crease", version="3.0.0", lifespan=lifespan)
 hits: dict[str, deque[float]] = {}
 
 

@@ -70,5 +70,32 @@
     "negative": "Either party may terminate ... 0 days’ written notice",
     "question": "What notice period is required to terminate?",
     "pattern": "60"
+  },
+  {
+    "kind": "Total fee",
+    "law": "Utah",
+    "clause": "Client shall pay Vendor a total fee of $240,000, invoiced monthly.",
+    "positive": "a total fee of $240,000",
+    "negative": "a total fee of $240",
+    "question": "What is the total fee?",
+    "pattern": "240,000"
+  },
+  {
+    "kind": "Licence scope",
+    "law": "Georgia",
+    "clause": "Vendor grants Client a non-exclusive licence to use the software.",
+    "positive": "a non-exclusive licence to use the software",
+    "negative": "exclusive licence to use the software",
+    "question": "Is the licence exclusive?",
+    "pattern": "non-exclusive|not exclusive"
+  },
+  {
+    "kind": "Interest",
+    "law": "Iowa",
+    "clause": "Late invoices carry interest at 1.5% per month.",
+    "positive": "interest at 1.5% per month",
+    "negative": "interest … 5% per month",
+    "question": "What interest do late invoices carry?",
+    "pattern": "1\\.5"
   }
 ]

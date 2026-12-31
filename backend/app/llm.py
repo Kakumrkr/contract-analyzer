@@ -34,7 +34,6 @@ def _ask_json(messages: list[ChatCompletionMessageParam]) -> dict:
             model=config.OPENAI_MODEL,
             messages=messages,
             response_format={"type": "json_object"},
-            temperature=0.2,
         )
     except openai.AuthenticationError:
         raise LLMError(

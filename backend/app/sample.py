@@ -4,6 +4,19 @@ import re
 
 from app.llm import SCHEMA_FIELDS, build_review
 
+# Models shorten quotes, so the sample does too. This one skips the 10% limit.
+QUOTED = {"2.3": "Vendor may increase its rates … on 14 days notice."}
+
+TOPICS = [
+    (r"liability|claims|\bcap", 0),
+    ("renew|notice", 1),
+    ("late|licence|license|overdue", 2),
+    ("price|rate|increase", 3),
+    (r"\bown|deliverable", 4),
+    ("delay|market|force", 5),
+]
+NO_ANSWER = "The sample covers liability, renewal, late invoices, rates, ownership and delays. Try one of those."
+
 
 def review(text):
     clauses = dict(re.findall(r"(?ms)^(\d\.\d) (.*?)(?=\n(?:\d|\[)|\Z)", text))
@@ -40,7 +53,7 @@ def review(text):
             "1.2",
             4,
             "Automatic renewal",
-            "Either party must give written notice at least 30 days before the term ends to avoid another year.",
+            "Miss the notice date, 30 days before the term ends, and Acme is in for another 12 months. Read it with clause 5.1, which still lets either side leave on 30 days’ notice.",
         ),
         (
             "3.2",
@@ -60,6 +73,12 @@ def review(text):
             "Ownership depends on payment",
             "Northwind retains the deliverables until it receives full payment.",
         ),
+        (
+            "6.1",
+            2,
+            "A bad market excuses delay",
+            "“Adverse market conditions” sits next to events beyond a party’s control, so an ordinary slow quarter could excuse late work.",
+        ),
     ]
     return build_review(
         text,
@@ -70,7 +89,9 @@ def review(text):
                 "summary": "Acme hires Northwind for a one-year engagement worth $240,000. Fees are billed monthly and the agreement renews automatically unless either party gives notice.",
                 "summary_quote": clauses["2.1"],
                 "risks": [
-                    dict(title=t, description=d, score=s, quote=clauses[k])
+                    dict(
+                        title=t, description=d, score=s, quote=QUOTED.get(k, clauses[k])
+                    )
                     for k, s, t, d in findings
                 ],
             }
@@ -80,13 +101,7 @@ def review(text):
 
 
 def answer(analysis, question):
-    for term, i in [
-        ("liability|claims", 0),
-        ("renew", 1),
-        ("late|licence|license|overdue", 2),
-        ("price|rate|increase", 3),
-        (r"\bown|deliverable", 4),
-    ]:
+    for term, i in TOPICS:
         if re.search(term, question, re.I):
             risk = analysis["risks"][i]
             return dict(
@@ -98,7 +113,7 @@ def answer(analysis, question):
                 tokens=0,
             )
     return dict(
-        answer="The sample covers liability, renewal, late invoices, rates and ownership. Try one of those topics.",
+        answer=NO_ANSWER,
         sources=[],
         off_topic=True,
         unverified=False,

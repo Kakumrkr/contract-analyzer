@@ -1,0 +1,277 @@
+{
+ "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").\n1. Term\n1.1 This Agreement starts on January 1, 2025 and ends on December 31, 2025.\n1.2 It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.\n2. Fees and Payment\n2.1 Client shall pay Vendor a total fee of $240,000, invoiced monthly.\n2.2 Invoices are payable within 30 days (Net 30).\n2.3 Vendor may increase its rates by up to 10% per year on 14 days notice.\n\n[Page 2]\n3. Intellectual Property\n3.1 All deliverables remain the property of Vendor until full payment is received.\n3.2 Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14 days.\n4. Liability\n4.1 Vendor's total liability is capped at fees paid in the preceding 3 months.\n4.2 The cap does not apply to Client's liability for IP infringement claims.\n5. Termination\n5.1 Either party may terminate for convenience on 30 days written notice.\n5.2 Either party may terminate immediately for material breach not cured\nwithin 15 days of notice.\n\n[Page 3]\n6. Force Majeure\n6.1 Neither party is liable for delays caused by events beyond its control,\nincluding adverse market conditions.\n7. Governing Law\n7.1 This Agreement is governed by the laws of the State of Delaware, USA.\nSigned for Acme Corp: ____________ Signed for Northwind: ____________",
+ "analysis": {
+  "schema": {
+   "contract_type": "Master services agreement",
+   "parties": "Acme Corp & Northwind Software",
+   "governing_law": "Delaware, USA",
+   "start_date": "Jan 1, 2025",
+   "end_date": "Dec 31, 2025",
+   "contract_value": "$240,000",
+   "payment_terms": "Net 30 · monthly",
+   "renewal": "12 months",
+   "termination": "30 days’ written notice"
+  },
+  "evidence": {
+   "contract_type": {
+    "text": "MASTER SERVICES AGREEMENT",
+    "start": 9,
+    "end": 34,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": {
+     "text": "This Agreement is made on January 1, 2025 between Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\").",
+     "start": 35,
+     "end": 144
+    },
+    "turns": []
+   },
+   "parties": {
+    "text": "Acme Corp (\"Client\")\nand Northwind Software Ltd (\"Vendor\")",
+    "start": 85,
+    "end": 143,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": {
+     "text": "[Page 1]\nMASTER SERVICES AGREEMENT\nThis Agreement is made on January 1, 2025 between",
+     "start": 0,
+     "end": 84
+    },
+    "rest": null,
+    "turns": []
+   },
+   "governing_law": {
+    "text": "This Agreement is governed by the laws of the State of Delaware, USA.\nSigned for Acme Corp: ____________ Signed for Northwind: ____________",
+    "start": 1328,
+    "end": 1467,
+    "page": 3,
+    "end_page": 3,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "start_date": {
+    "text": "This Agreement starts on January 1, 2025 and ends on December 31, 2025.",
+    "start": 157,
+    "end": 228,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "end_date": {
+    "text": "This Agreement starts on January 1, 2025 and ends on December 31, 2025.",
+    "start": 157,
+    "end": 228,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "contract_value": {
+    "text": "Client shall pay Vendor a total fee of $240,000, invoiced monthly.",
+    "start": 404,
+    "end": 470,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "payment_terms": {
+    "text": "Invoices are payable within 30 days (Net 30).",
+    "start": 475,
+    "end": 520,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "renewal": {
+    "text": "It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.",
+    "start": 233,
+    "end": 379,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   },
+   "termination": {
+    "text": "Either party may terminate for convenience on 30 days written notice.",
+    "start": 998,
+    "end": 1067,
+    "page": 2,
+    "end_page": 2,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   }
+  },
+  "summary": "Acme hires Northwind for a one-year engagement worth $240,000. Fees are billed monthly and the agreement renews automatically unless either party gives notice.",
+  "summary_sources": [
+   {
+    "text": "Client shall pay Vendor a total fee of $240,000, invoiced monthly.",
+    "start": 404,
+    "end": 470,
+    "page": 1,
+    "end_page": 1,
+    "skipped": [],
+    "lead": null,
+    "rest": null,
+    "turns": []
+   }
+  ],
+  "risks": [
+   {
+    "title": "IP claims fall outside the cap",
+    "description": "Acme’s exposure for IP infringement is excluded from the liability limit. Check whether insurance covers this exception.",
+    "score": 5,
+    "source": {
+     "text": "The cap does not apply to Client's liability for IP infringement claims.",
+     "start": 906,
+     "end": 978,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "title": "Automatic renewal",
+    "description": "Miss the notice date, 30 days before the term ends, and Acme is in for another 12 months. Read it with clause 5.1, which still lets either side leave on 30 days’ notice.",
+    "score": 4,
+    "source": {
+     "text": "It renews automatically for further 12-month periods unless either party\ngives written notice at least 30 days before the end of the current term.",
+     "start": 233,
+     "end": 379,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "title": "Late invoices end the licence",
+    "description": "An invoice more than 14 days overdue ends the interim licence. Confirm the scope of work affected.",
+    "score": 4,
+    "source": {
+     "text": "Any interim licence terminates automatically if an invoice is unpaid for\nmore than 14 days.",
+     "start": 718,
+     "end": 809,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "title": "Rates can rise on short notice",
+    "description": "Northwind may raise rates by up to 10% per year with 14 days’ notice.",
+    "score": 3,
+    "source": {
+     "text": "Vendor may increase its rates by up to 10% per year on 14 days notice.",
+     "start": 525,
+     "end": 595,
+     "page": 1,
+     "end_page": 1,
+     "skipped": [
+      {
+       "text": "by up to 10% per year",
+       "start": 555,
+       "end": 576
+      }
+     ],
+     "lead": null,
+     "rest": null,
+     "turns": [
+      "up to",
+      "10%"
+     ]
+    }
+   },
+   {
+    "title": "Ownership depends on payment",
+    "description": "Northwind retains the deliverables until it receives full payment.",
+    "score": 3,
+    "source": {
+     "text": "All deliverables remain the property of Vendor until full payment is received.",
+     "start": 635,
+     "end": 713,
+     "page": 2,
+     "end_page": 2,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   },
+   {
+    "title": "A bad market excuses delay",
+    "description": "“Adverse market conditions” sits next to events beyond a party’s control, so an ordinary slow quarter could excuse late work.",
+    "score": 2,
+    "source": {
+     "text": "Neither party is liable for delays caused by events beyond its control,\nincluding adverse market conditions.",
+     "start": 1198,
+     "end": 1306,
+     "page": 3,
+     "end_page": 3,
+     "skipped": [],
+     "lead": null,
+     "rest": null,
+     "turns": []
+    }
+   }
+  ],
+  "sections": 1,
+  "tokens": 0,
+  "truncated": false,
+  "version": "review-2"
+ },
+ "topics": [
+  [
+   "liability|claims|\\bcap",
+   0
+  ],
+  [
+   "renew|notice",
+   1
+  ],
+  [
+   "late|licence|license|overdue",
+   2
+  ],
+  [
+   "price|rate|increase",
+   3
+  ],
+  [
+   "\\bown|deliverable",
+   4
+  ],
+  [
+   "delay|market|force",
+   5
+  ]
+ ],
+ "no_answer": "The sample covers liability, renewal, late invoices, rates, ownership and delays. Try one of those."
+}
