@@ -15,15 +15,25 @@ export function pages(text: string) {
     return page;
   });
 }
-export function split(body: string, start: number, s?: Source) {
+export type Segment = { text: string; kind: "plain" | "quote" | "left" };
+/** Cut one page into plain text, quoted text and words the quote skipped. */
+export function segments(body: string, start: number, s?: Source): Segment[] {
   const chars = Array.from(body);
-  const a = s ? Math.max(0, s.start - start) : 0;
-  const b = s ? Math.max(0, s.end - start) : 0;
-  return [
-    chars.slice(0, a).join(""),
-    chars.slice(a, b).join(""),
-    chars.slice(b).join(""),
-  ];
+  const cut = (from: number, to: number, kind: Segment["kind"]) => ({
+    text: chars
+      .slice(Math.max(0, from - start), Math.max(0, to - start))
+      .join(""),
+    kind,
+  });
+  if (!s) return [{ text: body, kind: "plain" }];
+  const list = [cut(start, s.start, "plain")];
+  let at = s.start;
+  for (const gap of s.skipped ?? []) {
+    list.push(cut(at, gap.start, "quote"), cut(gap.start, gap.end, "left"));
+    at = gap.end;
+  }
+  list.push(cut(at, s.end, "quote"), cut(s.end, start + chars.length, "plain"));
+  return list;
 }
 export function normalize(text: string) {
   return text

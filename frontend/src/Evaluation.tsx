@@ -1,78 +1,56 @@
-import { useState } from "react";
-import { api, message } from "./api";
-type Check = {
-  kind: string;
-  positive: string;
-  negative: string;
-  page: number | null;
-  rejected: boolean;
-  clause: string;
-};
-type Report = {
-  cases: number;
-  counts: {
-    source_matches: number;
-    rejected_edits: number;
-    correct_pages: number;
-  };
-  details: Check[];
-};
+import { useEffect, useState } from "react";
+import { api, message, type Report } from "./api";
+
 export default function Evaluation() {
   const [report, setReport] = useState<Report>();
   const [error, setError] = useState("");
-  async function evaluate() {
-    setError("");
-    try {
-      setReport((await api.get<Report>("/evaluation")).data);
-    } catch (e) {
-      setError(message(e));
-    }
-  }
+  useEffect(() => {
+    api
+      .get<Report>("/evaluation")
+      .then((r) => setReport(r.data))
+      .catch((e) => setError(message(e)));
+  }, []);
   return (
-    <details className="box lab">
-      <summary>How citation matching works</summary>
-      <p>
-        Test the matcher against eight synthetic clauses. Each has a faithful
-        quote on page two and a deliberately changed version. This checks text
-        and page location only. It cannot establish whether an interpretation is
-        correct.
+    <section className="refused" aria-labelledby="refused">
+      <h2 id="refused">Quotes it refuses</h2>
+      <p className="lede">
+        {report?.cases ?? "Several"} invented clauses, each with a fair quote
+        and one that was tampered with. The checker ran on all of them when this
+        page opened.
+        {report && (
+          <>
+            {" "}
+            It found {report.counts.source_matches} of {report.cases} fair
+            quotes and refused {report.counts.rejected_edits} of {report.cases}{" "}
+            bad ones.
+          </>
+        )}
       </p>
-      <button className="mode" onClick={evaluate}>
-        Run citation checks
-      </button>
       {error && <p role="alert">{error}</p>}
       {report && (
-        <>
-          <div className="row" role="status">
-            <p>
-              {report.counts.source_matches}/{report.cases} quotes located
-            </p>
-            <p>
-              {report.counts.rejected_edits}/{report.cases} edits rejected
-            </p>
-            <p>
-              {report.counts.correct_pages}/{report.cases} pages correct
-            </p>
-          </div>
-          {report.details.map((c) => (
-            <details key={c.kind}>
-              <summary>
-                {c.kind} ·{" "}
-                {c.page === 2 && c.rejected ? "Passed" : "Review needed"}
-              </summary>
-              <p>{c.clause}</p>
-              <small>
-                Expected match · {c.page ? "Page " + c.page : "Missing"}
-              </small>
-              {c.positive}
-              <small>
-                Edited quote · {c.rejected ? "Rejected" : "Accepted"}
-              </small>
-              {c.negative}
-            </details>
-          ))}
-        </>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">The clause</th>
+              <th scope="col">Tampered quote</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {report.details.map((c) => (
+              <tr key={c.kind}>
+                <td>{c.clause}</td>
+                <td>{c.negative}</td>
+                <td>{c.rejected ? "Refused" : "Got through"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
-    </details>
+      <p className="limit">
+        This tests whether words are on the page. It can’t tell whether
+        somebody’s reading of them is right, and neither can Crease.
+      </p>
+    </section>
   );
 }

@@ -7,19 +7,6 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Layers,
-  Moon,
-  Sun,
-  Trash2,
-  ArrowUpRight,
-  FileText,
-  UploadCloud,
-  ArrowRight,
-  LockKeyhole,
-  ChevronRight,
-  Printer,
-} from "lucide-react";
-import {
   api,
   getDoc,
   list,
@@ -30,8 +17,14 @@ import {
   type Entry,
 } from "./api";
 import Evaluation from "./Evaluation";
+import FoldIt from "./FoldIt";
+import Hero from "./Hero";
 import Workspace from "./Workspace";
 import "./style.css";
+
+const REPO = "https://github.com/Kakumrkr/contract-analyzer";
+const docId = () =>
+  location.hash.startsWith("#/") ? location.hash.slice(2) : "";
 
 class Boundary extends Component<{ children: ReactNode }> {
   state = { failed: false };
@@ -41,7 +34,7 @@ class Boundary extends Component<{ children: ReactNode }> {
   render() {
     return this.state.failed ? (
       <main>
-        Unable to show this view. <a href="/">Return to library</a>
+        Something broke on this page. <a href=".">Start again</a>
       </main>
     ) : (
       this.props.children
@@ -88,7 +81,7 @@ function Library({ config }: { config: Config }) {
     } catch (e) {
       setError(
         e instanceof RangeError
-          ? "Choose a nonempty PDF or DOCX within the size limit."
+          ? "Choose a PDF or DOCX that isn’t empty and is within the size limit."
           : message(e),
       );
       setBusy("");
@@ -96,110 +89,105 @@ function Library({ config }: { config: Config }) {
   }
   return (
     <main className="library">
-      <div className="intro">
-        <span className="eyebrow">Contract review</span>
-        <h1>
-          Read the terms.
-          <br />
-          Check the <em>source.</em>
-        </h1>
-        <p>
-          Inspect key terms, trace risks to the original clause and compare
-          revisions in one workspace.
-        </p>
-        <button className="primary" disabled={!!busy} onClick={() => start()}>
-          Explore sample agreement <ArrowRight />
-        </button>
-        <small>Prewritten review · No API key needed</small>
-      </div>
-      <div className="box upload">
-        <label
-          className={drag ? "drop drag" : "drop"}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDrag(true);
-          }}
-          onDragLeave={() => setDrag(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDrag(false);
-            setFile(e.dataTransfer.files[0]);
-          }}
-        >
-          <input
-            type="file"
-            aria-label="Select contract"
-            accept=".pdf,.docx"
-            onChange={(e) => setFile(e.target.files?.[0])}
-          />
-          <span className="tile">
-            <UploadCloud />
-          </span>
-          <strong>{file?.name || "Drop a contract here"}</strong>
-          <span>
-            or <u>browse files</u> · PDF, DOCX up to {config.max_mb} MB
-          </span>
-        </label>
-        <p className="note">
-          <LockKeyhole />{" "}
-          <span>
-            Stored for {+(config.ttl / 3600).toFixed(2)} hours in this
-            workspace.{" "}
-            {config.ai
-              ? "Analysis sends extracted text to OpenAI."
-              : "AI is off. You can still read and compare documents."}{" "}
-            Use non-sensitive files.
-          </span>
-        </p>
-        <button
-          className="primary"
-          disabled={!file || !!busy}
-          onClick={() => start(file)}
-        >
-          {config.ai ? "Upload and analyze" : "Open document"}
-          <ArrowUpRight />
-        </button>
-      </div>
-      {busy && <p role="status">{busy}</p>}
-      {error && <p role="alert">{error}</p>}
-      <section className="recent">
-        <h2>Recent documents</h2>
-        {items.length === 0 ? (
-          <p>Documents from this browser session will appear here.</p>
-        ) : (
-          items.map((i) => (
-            <div key={i.id} className="line">
-              <a href={path(i.id)}>
-                <FileText />
-                {i.filename}
-                <small>{i.sample ? "Sample" : i.status}</small>
-              </a>
-              <button
-                aria-label={"Delete " + i.filename}
-                onClick={async () => {
-                  if (confirm("Delete this document and its history?")) {
-                    try {
-                      await api.delete("/documents/" + i.id);
-                      setItems(await list());
-                    } catch (e) {
-                      setError(message(e));
+      <Hero />
+      <FoldIt />
+      <section className="open" id="open" aria-labelledby="open-title">
+        <div>
+          <h2 id="open-title">Open a contract</h2>
+          <p className="lede">
+            Start with the sample: a three-page services agreement with six
+            things worth arguing about.
+          </p>
+          <button className="primary" disabled={!!busy} onClick={() => start()}>
+            Open the sample
+          </button>
+        </div>
+        <div>
+          <label
+            className={drag ? "drop drag" : "drop"}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDrag(true);
+            }}
+            onDragLeave={() => setDrag(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDrag(false);
+              setFile(e.dataTransfer.files[0]);
+            }}
+          >
+            <input
+              type="file"
+              aria-label="Select contract"
+              accept={__DEMO__ ? ".pdf" : ".pdf,.docx"}
+              onChange={(e) => setFile(e.target.files?.[0])}
+            />
+            <strong>{file?.name || "Or use your own"}</strong>
+            <span>
+              Drop a {__DEMO__ ? "PDF" : "PDF or Word file"} here, or click to
+              choose. Up to {config.max_mb} MB.
+            </span>
+          </label>
+          <p className="note">
+            {__DEMO__
+              ? "Your file is read in this tab and never uploaded. You can check quotes, compare versions and list deadlines. The model review needs the full app and your own key."
+              : `Kept for ${+(config.ttl / 3600).toFixed(2)} hours, then deleted. ${
+                  config.ai
+                    ? "Analysis sends the text to OpenAI, so don’t use confidential files."
+                    : "No API key is set, so nothing is sent anywhere."
+                }`}
+          </p>
+          <button
+            className="primary"
+            disabled={!file || !!busy}
+            onClick={() => start(file)}
+          >
+            {config.ai ? "Upload and analyze" : "Open document"}
+          </button>
+        </div>
+        {busy && <p role="status">{busy}</p>}
+        {error && <p role="alert">{error}</p>}
+        {items.length > 0 && (
+          <div className="recent">
+            <h3>Opened before</h3>
+            {items.map((i) => (
+              <div key={i.id} className="line">
+                <a href={path(i.id)}>{i.filename}</a>
+                <button
+                  aria-label={"Delete " + i.filename}
+                  onClick={async () => {
+                    if (confirm("Delete this document and its history?")) {
+                      try {
+                        await api.delete("/documents/" + i.id);
+                        setItems(await list());
+                      } catch (e) {
+                        setError(message(e));
+                      }
                     }
-                  }
-                }}
-              >
-                <Trash2 />
-              </button>
-            </div>
-          ))
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+          </div>
         )}
       </section>
       <Evaluation />
+      <footer className="colophon">
+        <p>
+          Built by Rama Krishna Rao Kakumani. Python, FastAPI, React and
+          TypeScript. <a href={REPO}>Read the code</a>,{" "}
+          <a href="https://www.linkedin.com/in/rama-kakumani">LinkedIn</a>,{" "}
+          <a href="https://rama-kakum.vercel.app">portfolio</a>.
+        </p>
+      </footer>
     </main>
   );
 }
 
 function App() {
-  const [id, setId] = useState(location.hash.slice(2));
+  const [id, setId] = useState(docId);
   const [doc, setDoc] = useState<DocumentData>();
   const [config, setConfig] = useState<Config>();
   const [error, setError] = useState("");
@@ -211,9 +199,13 @@ function App() {
   }, [dark]);
   useEffect(() => {
     function change() {
-      setDoc(undefined);
-      setError("");
-      setId(location.hash.slice(2));
+      setId((before) => {
+        if (before !== docId()) {
+          setDoc(undefined);
+          setError("");
+        }
+        return docId();
+      });
     }
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
@@ -257,38 +249,34 @@ function App() {
     <>
       <header>
         <a className="brand" href="#">
-          <span>
-            <Layers />
-          </span>{" "}
-          ContractAI
+          Crease
         </a>
-        <a className="crumb" href="#">
-          Library
-        </a>
-        {doc && (
-          <>
-            <ChevronRight />
-            <b>{doc.filename}</b>
-            {doc.sample && <span className="chip">Sample</span>}
-          </>
-        )}
+        {doc && <b className="name">{doc.filename}</b>}
         <div className="spacer" />
-        {doc && (
-          <button onClick={() => window.print()} aria-label="Print report">
-            <Printer />
-            <span>Export PDF</span>
-          </button>
+        {doc ? (
+          <>
+            <a href="#">Close</a>
+            <button className="plain" onClick={() => window.print()}>
+              Print report
+            </button>
+          </>
+        ) : (
+          <a href={REPO}>Code</a>
         )}
-        <button aria-label="Toggle theme" onClick={() => setDark(!dark)}>
-          {dark ? <Sun /> : <Moon />}
+        <button
+          className="plain"
+          aria-label="Toggle theme"
+          onClick={() => setDark(!dark)}
+        >
+          {dark ? "Light" : "Dark"}
         </button>
       </header>
       {error ? (
         <main role="alert">
-          {error} <a href="#">Library</a>
+          {error} <a href="#">Go back</a>
         </main>
       ) : !config || (id && !doc) ? (
-        <main role="status">Opening workspace…</main>
+        <main role="status">Opening…</main>
       ) : doc ? (
         <Workspace key={doc.id + doc.status} doc={doc} config={config} />
       ) : (

@@ -3,6 +3,10 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL || "http://localhost:8000",
   withCredentials: true,
 });
+// The public demo has no server. The same requests are answered in the tab.
+if (__DEMO__)
+  api.defaults.adapter = async (request) =>
+    (await import("./demo/server")).answer(request);
 export function message(e: unknown) {
   return axios.isAxiosError(e)
     ? e.response?.data.detail ||
@@ -20,12 +24,15 @@ export const labels = {
   renewal: "Renewal",
   termination: "Termination",
 };
-export type Source = {
+export type Span = { text: string; start: number; end: number };
+export type Source = Span & {
   page: number | null;
   end_page: number | null;
-  text: string;
-  start: number;
-  end: number;
+  // Reviews saved by earlier versions do not have these
+  skipped?: Span[];
+  lead?: Span | null;
+  rest?: Span | null;
+  turns?: string[];
 };
 export type Turn = {
   role: string;
@@ -63,6 +70,23 @@ export type DocumentData = Entry & {
   started: number;
 };
 export type Config = { ai: boolean; ttl: number; max_mb: number };
+export type Check = {
+  kind: string;
+  positive: string;
+  negative: string;
+  page: number | null;
+  rejected: boolean;
+  clause: string;
+};
+export type Report = {
+  cases: number;
+  counts: {
+    source_matches: number;
+    rejected_edits: number;
+    correct_pages: number;
+  };
+  details: Check[];
+};
 export const getDoc = async (id: string) =>
   (await api.get<DocumentData>("/documents/" + id)).data;
 export const list = async () => (await api.get<Entry[]>("/documents/")).data;

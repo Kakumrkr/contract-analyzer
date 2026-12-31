@@ -1,14 +1,8 @@
 import { useEffect, useState, useMemo, useRef } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { api, type DocumentData, type Source } from "./api";
-import { normalize, pages, split } from "./spans";
+import { normalize, pages, segments } from "./spans";
 
 function Original({
   pdf,
@@ -140,7 +134,9 @@ export default function Reader({
     [pdf],
   );
   const page = all[index];
-  const [before, selected, after] = split(page.body, page.start, source);
+  const parts = segments(page.body, page.start, source);
+  const marked = parts.filter((p) => p.kind !== "plain");
+  const selected = marked.map((p) => p.text).join("");
   useEffect(() => {
     if (scroller.current) scroller.current.scrollTop = 0;
     if (selected && mark.current)
@@ -156,8 +152,6 @@ export default function Reader({
   return (
     <section className="reader" aria-label="Document reader">
       <div className="tools">
-        <FileText />
-        <strong>Source</strong>
         {isPdf && (
           <button
             className="mode"
@@ -192,14 +186,14 @@ export default function Reader({
           disabled={zoom <= 80}
           onClick={() => setZoom(zoom - 10)}
         >
-          <ZoomOut />
+          <Minus />
         </button>
         <button
           aria-label="Zoom in"
           disabled={zoom >= 160}
           onClick={() => setZoom(zoom + 10)}
         >
-          <ZoomIn />
+          <Plus />
         </button>
       </div>
       {error && (
@@ -207,7 +201,13 @@ export default function Reader({
           Showing the extracted text for precise matching.
         </small>
       )}
-      <div className="scroll" ref={scroller}>
+      <div
+        className="scroll"
+        ref={scroller}
+        tabIndex={0}
+        role="group"
+        aria-label="Contract text"
+      >
         <article style={{ width: zoom + "%" }}>
           {original ? (
             pdf ? (
@@ -221,17 +221,21 @@ export default function Reader({
               "Rendering…"
             )
           ) : (
-            <div className="paper">
+            <div className="sheet page">
               <div className="folio">
-                {doc.analysis?.schema.contract_type || "Contract"}{" "}
-                <span>{isPdf ? "Page " + page.num : "DOCX"}</span>
+                {isPdf ? "Page " + page.num : "Word document"}
               </div>
               <div className="prose" style={{ fontSize: zoom / 100 + "em" }}>
-                {format(before)}
+                {format(parts[0].text)}
                 {selected && (
-                  <mark ref={mark}>{selected.replaceAll("\n", " ")}</mark>
+                  <mark ref={mark}>
+                    {marked.map((p, i) => {
+                      const text = p.text.replaceAll("\n", " ");
+                      return p.kind === "left" ? <b key={i}>{text}</b> : text;
+                    })}
+                  </mark>
                 )}
-                {format(after)}
+                {source && format(parts.at(-1)!.text)}
               </div>
             </div>
           )}

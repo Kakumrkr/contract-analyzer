@@ -1,16 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { diffWords } from "diff";
-import {
-  ArrowUpRight,
-  BookOpenCheck,
-  MessagesSquare,
-  GitCompare,
-  ScanText,
-  Flag,
-  Send,
-  Check,
-  SlidersHorizontal,
-} from "lucide-react";
 import {
   api,
   list,
@@ -25,22 +14,103 @@ import {
   type Turn,
 } from "./api";
 import Reader from "./Reader";
+import { Evidence } from "./matcher";
+import { Missing } from "./FoldIt";
+import Opened, { left } from "./Opened";
 import { rules } from "./spans";
 
 type Focus = (source: Source) => void;
 function Cite({ source, focus }: { source?: Source | null; focus: Focus }) {
-  return source ? (
+  if (!source) return <small className="none">No matching passage</small>;
+  const missing = left(source);
+  return (
     <button className="cite" onClick={() => focus(source)}>
-      <BookOpenCheck />{" "}
-      {source.page
-        ? "Page " +
-          source.page +
-          (source.end_page !== source.page ? "–" + source.end_page : "")
-        : "View source"}{" "}
-      <ArrowUpRight />
+      <u>
+        {source.page
+          ? "Page " +
+            source.page +
+            (source.end_page !== source.page ? "–" + source.end_page : "")
+          : "Show in text"}
+      </u>
+      {missing && <span>{missing}</span>}
     </button>
-  ) : (
-    <small>No matched passage</small>
+  );
+}
+
+const TRY = [
+  "The cap does … apply to Client’s liability",
+  "Either party may terminate immediately",
+  "Client shall pay Vendor a total fee of $240",
+];
+function Quote({ doc, focus }: { doc: DocumentData; focus: Focus }) {
+  const [quote, setQuote] = useState("");
+  const index = useMemo(() => new Evidence(doc.text), [doc.text]);
+  const hit = useMemo(() => index.locate(quote), [index, quote]);
+  const enough = quote.trim().length >= 8;
+  function check(text: string) {
+    setQuote(text);
+    const found = index.locate(text);
+    if (found) focus(found);
+  }
+  const words = hit ? left(hit, true) : "";
+  return (
+    <>
+      <h2>Check a quote</h2>
+      <p>
+        Paste a line somebody sent you, from an email or from a chatbot. Use
+        three dots where they did.
+      </p>
+      <textarea
+        aria-label="Quote to check"
+        rows={3}
+        maxLength={1000}
+        value={quote}
+        placeholder="The vendor may … terminate"
+        onChange={(e) => check(e.target.value)}
+      />
+      {doc.sample && (
+        <div className="tries">
+          {TRY.map((t) => (
+            <button key={t} className="suggest" onClick={() => check(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
+      <div aria-live="polite">
+        {hit && (
+          <>
+            <h3>
+              {hit.page ? `It’s on page ${hit.page}. ` : "It’s in the text. "}
+              {words ? words + "." : "Nothing was left out."}
+            </h3>
+            <Opened key={hit.start + "-" + hit.end + words} hit={hit} />
+            {!!hit.turns?.length && (
+              <p>
+                Look at{" "}
+                {hit.turns.map((t, i) => (
+                  <span key={t}>
+                    {i > 0 && ", "}
+                    <b className="turn">{t}</b>
+                  </span>
+                ))}
+                . {hit.turns.length === 1 ? "It" : "They"} can change what the
+                sentence means.
+              </p>
+            )}
+          </>
+        )}
+        {!hit && enough && (
+          <>
+            <h3>That isn’t in this contract.</h3>
+            <p>
+              Words may have been changed, put in a different order, or cut in
+              the middle of a word or a figure.
+            </p>
+          </>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -79,11 +149,11 @@ function Chat({ doc, focus }: { doc: DocumentData; focus: Focus }) {
   return (
     <div className="chat">
       <div ref={thread} className="thread">
-        <h2>Ask about this agreement</h2>
+        <h2>Ask about it</h2>
         <p>
           {doc.sample
-            ? "This sample uses prewritten answers about five topics."
-            : "Check each response against the linked passage."}
+            ? "The sample has answers written in advance, on six topics."
+            : "Open the passage behind an answer before you rely on it."}
         </p>
         {[
           "Can rates increase?",
@@ -107,13 +177,13 @@ function Chat({ doc, focus }: { doc: DocumentData; focus: Focus }) {
             ))}
             {t.unverified && (
               <p role="alert">
-                No supporting quote matched. Verify this answer manually.
+                Nothing in the contract matched the quote behind this answer.
               </p>
             )}
             {t.partial && <small>Based on one selected excerpt.</small>}
           </div>
         ))}
-        {busy && <p role="status">Checking the agreement…</p>}
+        {busy && <p role="status">Reading the agreement…</p>}
         {error && <p role="alert">{error}</p>}
       </div>
       <form
@@ -129,12 +199,8 @@ function Chat({ doc, focus }: { doc: DocumentData; focus: Focus }) {
           placeholder="Ask a question…"
           onChange={(e) => setQuestion(e.target.value)}
         />
-        <button
-          className="primary"
-          disabled={busy || !question.trim()}
-          aria-label="Send"
-        >
-          <Send />
+        <button className="primary" disabled={busy || !question.trim()}>
+          Send
         </button>
       </form>
     </div>
@@ -155,10 +221,10 @@ function Compare({ doc }: { doc: DocumentData }) {
     : [];
   return (
     <>
-      <h2>Compare revisions</h2>
+      <h2>Compare two versions</h2>
       <p>
-        Compare extracted words against another document from your library.{" "}
-        <del>Removed</del> and <ins>added</ins> text is shown in context.
+        Pick another document you have opened. <del>Removed</del> and{" "}
+        <ins>added</ins> words are marked.
       </p>
       <select
         aria-label="Compare to"
@@ -173,7 +239,7 @@ function Compare({ doc }: { doc: DocumentData }) {
         }}
       >
         <option disabled value="">
-          Choose a revision
+          Choose a document
         </option>
         {items.map((i) => (
           <option value={i.id} key={i.id}>
@@ -183,7 +249,7 @@ function Compare({ doc }: { doc: DocumentData }) {
       </select>
       {!items.length && (
         <p>
-          <a href="#">Upload another document</a> to compare revisions.
+          <a href="#open">Open another document</a> first.
         </p>
       )}
       {error && <p role="alert">{error}</p>}
@@ -198,7 +264,7 @@ function Compare({ doc }: { doc: DocumentData }) {
                 p.value
               ),
             )
-          : "These revisions are too different for a quick comparison."}
+          : "These two are too different to compare."}
       </div>
     </>
   );
@@ -209,19 +275,20 @@ function Checks({ doc, focus }: { doc: DocumentData; focus: Focus }) {
   const results = rules(doc.text, limit);
   return (
     <>
-      <h2>Deadline scan</h2>
+      <h2>Every number of days</h2>
       <p>
-        Find numeric day counts, including terms the model may have missed. This
-        local rule reports up to 50 matches regardless of context.
+        A plain text search with no model involved, so it also finds deadlines a
+        model skipped. It stops at 50.
       </p>
       <label>
-        Minimum days{" "}
+        At least{" "}
         <input
           type="number"
           min="1"
           value={limit}
           onChange={(e) => setLimit(Math.max(1, Number(e.target.value)))}
-        />
+        />{" "}
+        days
       </label>
       {results.map((s) => (
         <div className="line" key={s.start}>
@@ -234,13 +301,7 @@ function Checks({ doc, focus }: { doc: DocumentData; focus: Focus }) {
   );
 }
 
-const tabs = [
-  ["Risks", Flag],
-  ["Terms", ScanText],
-  ["Chat", MessagesSquare],
-  ["Compare", GitCompare],
-  ["Rules", SlidersHorizontal],
-] as const;
+const tabs = ["Risks", "Terms", "Ask", "Check a quote", "Compare", "Days"];
 
 export default function Workspace({
   doc,
@@ -257,7 +318,7 @@ export default function Workspace({
   const [error, setError] = useState("");
   function focus(s: Source) {
     setSelected({ ...s });
-    if (window.innerWidth < 800)
+    if (window.innerWidth < 800 && tab !== 3)
       document.querySelector(".reader")?.scrollIntoView();
   }
   const risks = a?.risks || [];
@@ -275,93 +336,101 @@ export default function Workspace({
     <>
       <main className="workspace">
         <Reader source={selected} doc={doc} />
-        <section className="review box">
+        <section className="review" aria-label="Review">
           <nav aria-label="Review tools">
-            {tabs.map(([name, Icon], i) => (
+            {tabs.map((name, i) => (
               <button
                 aria-pressed={tab === i}
                 key={name}
                 disabled={!a && i < 3}
                 onClick={() => setTab(i)}
               >
-                <Icon />
                 {name}
               </button>
             ))}
           </nav>
           <div className="panel">
-            {!a && (
+            {!a && !__DEMO__ && (
               <div className="banner">
                 {doc.status === "working"
-                  ? "Analyzing sections…"
+                  ? "Analyzing the contract…"
                   : config.ai
-                    ? "Review unavailable. Check server configuration or retry."
-                    : "Read-only mode · AI is off."}
+                    ? "The review didn’t finish."
+                    : "No API key is set, so there is no model review. Everything else works."}
                 {config.ai &&
                   (doc.status !== "working" ||
                     Date.now() - doc.started / 1e6 > 600000) && (
-                    <button onClick={retry}>Retry analysis</button>
+                    <button onClick={retry}>Try again</button>
                   )}
                 {error}
               </div>
             )}
             {a?.truncated && (
               <p role="alert">
-                Analysis reached its processing limit. Later clauses were
-                omitted.
+                This contract is longer than the limit. The last clauses were
+                not reviewed.
               </p>
             )}
             {a && tab === 0 && (
               <>
                 <div className="row">
-                  <h2>
-                    Risk review <span>{risks.length}</span>
-                  </h2>
-                  <button
-                    aria-pressed={filter}
-                    className="mode"
-                    onClick={() => setFilter(!filter)}
-                  >
-                    {filter && <Check />}High & critical
-                  </button>
+                  <h2>{risks.length} things to check</h2>
+                  <label className="only">
+                    <input
+                      type="checkbox"
+                      checked={filter}
+                      onChange={() => setFilter(!filter)}
+                    />{" "}
+                    Serious only
+                  </label>
                 </div>
                 <p className="subtitle">
-                  {matched} of {risks.length} findings link to a matching
-                  passage.{" "}
-                  {doc.sample
-                    ? "Prewritten sample."
-                    : "Check interpretations independently."}
+                  {matched === risks.length
+                    ? "Each one opens the passage it came from."
+                    : `${matched} of ${risks.length} open the passage they came from.`}{" "}
+                  {doc.sample && "The sample review was written in advance."}
                 </p>
                 {risks
                   .filter((r) => !filter || r.score >= 4)
-                  .map((r, i) => (
-                    <div
-                      key={i}
-                      className={
-                        "risk " +
-                        (r.source && selected?.start === r.source.start
-                          ? "active"
-                          : "")
-                      }
-                    >
-                      <div className="row">
-                        <span className={"tag score" + r.score}>
-                          {severity[r.score]} · {r.score}/5
-                        </span>
-                        <Cite source={r.source} focus={focus} />
+                  .map((r) => {
+                    const active =
+                      !!r.source && selected?.start === r.source.start;
+                    return (
+                      <div
+                        key={r.title}
+                        className={active ? "risk active" : "risk"}
+                      >
+                        <div
+                          className="score"
+                          title={severity[r.score] + ", 5 is the worst"}
+                        >
+                          <span>{r.score}</span>
+                          <small>{severity[r.score]}</small>
+                        </div>
+                        <div>
+                          <h3>{r.title}</h3>
+                          <p>{r.description}</p>
+                          <Cite source={r.source} focus={focus} />
+                          {active &&
+                            r.source?.skipped?.map((s) => (
+                              <Missing
+                                key={s.start}
+                                text={s.text}
+                                turns={r.source?.turns ?? []}
+                              />
+                            ))}
+                        </div>
                       </div>
-                      <h3>{r.title}</h3>
-                      <p>{r.description}</p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 {!risks.some((r) => !filter || r.score >= 4) && (
-                  <p>No findings in this view.</p>
+                  <p>Nothing serious here.</p>
                 )}
               </>
             )}
             {a && tab === 1 && (
               <>
-                <h2>Agreement overview</h2>
+                <h2>The deal</h2>
                 <p>{a.summary}</p>
                 {a.summary_sources.map((s) => (
                   <Cite key={s.start} source={s} focus={focus} />
@@ -370,17 +439,18 @@ export default function Workspace({
                   <div key={k} className="line">
                     <div>
                       <small>{v}</small>
-                      <strong>{a.schema[k] || "Unspecified"}</strong>
+                      <strong>{a.schema[k] || "Not stated"}</strong>
                     </div>
                     {a.schema[k] && (
                       <Cite source={a.evidence[k]} focus={focus} />
                     )}
                   </div>
                 ))}
-                <p>
-                  {a.sections} section(s) processed ·{" "}
-                  {a.tokens.toLocaleString()} analysis tokens
-                </p>
+                {a.tokens > 0 && (
+                  <p className="subtitle">
+                    This review used {a.tokens.toLocaleString()} tokens.
+                  </p>
+                )}
               </>
             )}
             {a && (
@@ -388,17 +458,18 @@ export default function Workspace({
                 <Chat doc={doc} focus={focus} />
               </div>
             )}
-            {tab === 3 && <Compare doc={doc} />}
-            {tab === 4 && <Checks doc={doc} focus={focus} />}
+            {tab === 3 && <Quote doc={doc} focus={focus} />}
+            {tab === 4 && <Compare doc={doc} />}
+            {tab === 5 && <Checks doc={doc} focus={focus} />}
           </div>
           <footer>
-            For review only · Verify important terms with counsel.
+            This is not legal advice. Have a lawyer check anything that matters.
           </footer>
         </section>
       </main>
       <div className="print">
         <h1>{doc.filename}</h1>
-        {doc.sample && <p>Prewritten sample</p>}
+        {doc.sample && <p>Sample review, written in advance.</p>}
         {a ? (
           <>
             <p>
@@ -419,12 +490,12 @@ export default function Workspace({
                 </h3>
                 {r.description}
                 <blockquote>
-                  {r.source?.text || "No matched source"}{" "}
+                  {r.source?.text || "No matching passage"}{" "}
                   {r.source?.page && " · p. " + r.source.page}
                 </blockquote>
               </section>
             ))}
-            <p>Informational review only. Verify findings independently.</p>
+            <p>This is not legal advice.</p>
           </>
         ) : (
           <pre>{doc.text}</pre>
