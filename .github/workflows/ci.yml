@@ -1,0 +1,56 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check Python and evaluate citations offline
+        working-directory: backend
+        run: |
+          python -m pip install -r requirements-dev.txt
+          ruff check app tests evaluations migrations
+          ruff format --check app tests evaluations migrations
+          mypy app
+          python -m pytest --cov=app --cov-fail-under=90
+          python -m evaluations.run
+      - name: Build and test the review workspace
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run e2e
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the PostgreSQL stack
+        run: docker compose up --build --wait --wait-timeout 120
+      - name: Check migrations and review a sample through nginx
+        run: |
+          docker compose exec -T api alembic check
+          curl -fsS --retry 4 --retry-connrefused http://localhost:8080/
+          curl -fsS -c /tmp/session -X POST http://localhost:8080/api/documents/sample
+          curl -fsS -b /tmp/session http://localhost:8080/api/documents/ | jq -e '.[0].status=="ready"'
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v
