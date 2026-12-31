@@ -1,12 +1,14 @@
 # ContractAI
 
-**Review a contract beside its source.** Select a citation on a risk, term or chat answer to see the matched passage in the extracted text or original PDF. Compare revisions and scan deadlines locally, even without a model key.
+**Check AI findings against the original contract.** ContractAI extracts key terms from PDF and DOCX agreements, flags risks and answers follow-up questions. Select a citation to highlight the matching passage in the original PDF or extracted text.
+
+The Python backend checks quotations against the uploaded document and computes page numbers and text offsets. The React and TypeScript reader uses those coordinates to show the surrounding wording, including text skipped by an ellipsis.
 
 [Quick start](#quick-start) · [How it works](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Data handling](SECURITY.md) · [Sample PDF](backend/examples/service_agreement.pdf)
 
 ![A renewal finding in ContractAI links directly to the highlighted 30-day notice clause on page one](docs/screenshots/analysis.png)
 
-**Try it in a minute.** Open **Explore sample agreement**, select **Page 1** beside **Automatic renewal**, then switch to **Original PDF**. Ask **Can rates increase?** in Chat and follow the answer back to clause 2.3. The sample uses prewritten findings and answers. It runs the real PDF extractor and citation matcher without calling OpenAI.
+**Try the sample without an API key.** After [starting the app](#quick-start), select **Explore sample agreement**. Choose **Page 1** beside **Automatic renewal**, then **Original PDF** to check the 30-day notice period. In **Chat**, ask **Can rates increase?** and follow the answer to clause 2.3. The sample pairs prewritten findings and answers with the same PDF extractor and citation matcher used for uploads.
 
 ## What makes a citation useful?
 
@@ -18,7 +20,7 @@ A quote can be genuine and still be misleading. For example, “The vendor may �
 | Check the deal terms | Nine structured fields, summary and matched evidence |
 | Ask a follow-up | Recent conversation context, source links and partial-context warnings |
 | Compare revisions | Local word-level additions and deletions between two documents |
-| Find deadlines | Configurable numeric day threshold across the extracted text |
+| Scan for time limits | Set a minimum number of days and review up to 50 matching phrases in context |
 | Keep a record | Print or save a PDF report with findings and quotations |
 
 <details>
@@ -42,22 +44,23 @@ With Docker Compose, run the following from the repository root.
 docker compose up --build
 ```
 
-Open [localhost:8080](http://localhost:8080). The stack includes PostgreSQL, FastAPI, and nginx serving the React build. No key is required for the sample, document reader, comparison, deadline scan or citation checks. Use `docker compose down` to stop the stack. The database volume persists.
+Open [localhost:8080](http://localhost:8080). The stack includes PostgreSQL, FastAPI, and nginx serving the React build. No key is required for the sample, document reader, comparison, day-count scan or citation checks. Use `docker compose down` to stop the stack. The database volume persists.
 
 To enable model analysis for your own uploads, set `OPENAI_API_KEY` in the shell or a local root `.env` before starting Compose. **This sends extracted text to OpenAI and can incur charges.** Use non-sensitive files. Read the [storage and session limits](SECURITY.md) before uploading.
 
 <details>
 <summary>Run locally with SQLite, Python 3.12 and Node 24</summary>
 
-Start the API in one terminal.
+Create a virtual environment in the backend directory.
 
 ```sh
 cd backend
 python -m venv venv
-# Windows PowerShell
-.\venv\Scripts\Activate.ps1
-# macOS or Linux
-# source venv/bin/activate
+```
+
+Activate it with `.\venv\Scripts\Activate.ps1` in PowerShell or `source venv/bin/activate` on macOS and Linux. Then start the API.
+
+```sh
 python -m pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload
 ```
@@ -85,7 +88,7 @@ Open [localhost:5173](http://localhost:5173). Keep the same hostname for the API
 | Playwright on Edge | 3 passed · review, mobile layout and print flow |
 | Offline citation evaluation | 8/8 faithful quotes located · 8/8 edited quotes rejected · 8/8 correct pages |
 
-The [eight synthetic examples](backend/evaluations/cases.json) measure deterministic text matching. They do not measure model accuracy or legal judgment. Run **How citation matching works** from the library to inspect individual cases. The [evaluation guide](docs/evaluation.md) explains the optional provider benchmark and its limitations.
+The [eight synthetic examples](backend/evaluations/cases.json) test whether the matcher locates faithful quotations and rejects edited ones. Model accuracy and legal judgment remain unevaluated. In the library, expand **How citation matching works** and select **Run citation checks** to inspect each case. The [evaluation guide](docs/evaluation.md) explains the optional model benchmark.
 
 ```mermaid
 flowchart LR
