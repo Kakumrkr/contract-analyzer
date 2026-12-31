@@ -1,5 +1,3 @@
-import json
-
 from app import config
 from tests.conftest import docx_bytes, pdf_bytes, upload
 
@@ -11,7 +9,7 @@ def test_pdf_upload_extracts_text_with_page_markers(client):
     assert body["char_count"] > 500
     assert body["truncated"] is False
 
-    saved = json.loads((config.DATA_DIR / f"{body['doc_id']}.json").read_text())
+    saved = client.get(f"/documents/{res.json()['doc_id']}").json()
     assert "[Page 1]" in saved["text"] and "[Page 3]" in saved["text"]
     assert "Page 1 of 3" not in saved["text"]  # footer noise stripped
 
@@ -19,7 +17,7 @@ def test_pdf_upload_extracts_text_with_page_markers(client):
 def test_docx_upload_keeps_headings_and_tables(client):
     res = upload(client, docx_bytes(), "nda.docx")
     assert res.status_code == 200
-    saved = json.loads((config.DATA_DIR / f"{res.json()['doc_id']}.json").read_text())
+    saved = client.get(f"/documents/{res.json()['doc_id']}").json()
     assert "### 4. Governing Law" in saved["text"]
     assert "Breach penalty | $50,000" in saved["text"]
 

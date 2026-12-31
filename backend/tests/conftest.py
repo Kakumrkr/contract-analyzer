@@ -27,7 +27,9 @@ class FakeOpenAI:
         if isinstance(reply, Exception):
             raise reply
         content = reply if isinstance(reply, str) else json.dumps(reply)
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
+        )
 
 
 @pytest.fixture
@@ -40,17 +42,29 @@ def fake_llm(monkeypatch):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA_DIR", tmp_path / "data")
+    monkeypatch.setattr(config, "DATABASE_URL", None)
+    monkeypatch.setattr(config, "SECURE_COOKIE", False)
+    monkeypatch.setattr(config, "RATE_LIMIT", 10000)
     return TestClient(app, raise_server_exceptions=False)
 
 
 def pdf_bytes(name="service_agreement.pdf"):
-    return (FIXTURES / name).read_bytes()
+    return (
+        (
+            config.BACKEND_DIR / "examples"
+            if name == "service_agreement.pdf"
+            else FIXTURES
+        )
+        / name
+    ).read_bytes()
 
 
 def docx_bytes():
     doc = Document()
     doc.add_heading("Mutual Non-Disclosure Agreement", level=1)
-    doc.add_paragraph("This NDA is entered into by Bluebird Labs Inc. and Harbor Analytics LLC.")
+    doc.add_paragraph(
+        "This NDA is entered into by Bluebird Labs Inc. and Harbor Analytics LLC."
+    )
     doc.add_heading("4. Governing Law", level=2)
     doc.add_paragraph("This NDA is governed by the laws of the State of New York.")
     table = doc.add_table(rows=1, cols=2)

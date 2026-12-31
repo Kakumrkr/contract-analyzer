@@ -18,3 +18,11 @@ frontend/.env
 Thumbs.db
 .vscode/
 .idea/
+.coverage*
+.mypy_cache/
+.hypothesis/
+.ruff_cache/
+.test-tmp/
+frontend/test-results/
+frontend/playwright-report/
+.env

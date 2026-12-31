@@ -1,86 +1,57 @@
+"""Preserve document order and reserve page labels for the extractor."""
+
 import io
 import re
+from zipfile import ZipFile
 
 import pdfplumber
 from docx import Document
+from docx.table import Table
 
 
-# ── Shared cleaning function ─────────────────────────────────────────────────
-def _clean_text(raw: str) -> str:
-    """
-    Strips noise that would pollute the LLM context:
-    - Excessive blank lines (more than 2 in a row)
-    - Trailing whitespace on each line
-    - Page number artefacts like "Page 1 of 10" or standalone digits
-    """
-    # Remove "Page X of Y" patterns
-    text = re.sub(r"page\s+\d+\s+of\s+\d+", "", raw, flags=re.IGNORECASE)
-
-    # Remove standalone numbers on their own line (page numbers)
-    text = re.sub(r"^\s*\d+\s*$", "", text, flags=re.MULTILINE)
-
-    # Strip trailing whitespace from each line
-    text = "\n".join(line.rstrip() for line in text.splitlines())
-
-    # Collapse 3+ consecutive blank lines into 2
-    text = re.sub(r"\n{3,}", "\n\n", text)
-
-    return text.strip()
+def clean(raw: str) -> str:
+    text = "\n".join(
+        line.rstrip() for line in raw.replace("\0", "").splitlines()
+    ).strip()
+    text = re.sub(r"(?m)^\[Page (\d+)\]$", r"(Page \1)", text)
+    return re.sub(r"\n{3,}", "\n\n", text)
 
 
-# ── PDF extraction ────────────────────────────────────────────────────────────
 def _extract_pdf(data: bytes) -> str:
-    """
-    Extracts text page by page and inserts a [Page N] marker before each page,
-    so answers can point back to where a clause is.
-    """
     pages = []
-
     with pdfplumber.open(io.BytesIO(data)) as pdf:
-        for i, page in enumerate(pdf.pages, start=1):
-            page_text = page.extract_text()
-            if page_text and page_text.strip():
-                pages.append(f"[Page {i}]\n{page_text}")
-
+        for i, page in enumerate(pdf.pages, 1):
+            text = clean(page.extract_text() or "")
+            text = re.sub(r"(?i)(?:^|\n)page +\d+ +of +\d+$", "", text).strip()
+            if text:
+                pages.append(f"[Page {i}]\n{text}")
+            page.close()
     return "\n\n".join(pages)
 
 
-# ── DOCX extraction ───────────────────────────────────────────────────────────
 def _extract_docx(data: bytes) -> str:
-    """
-    Extracts paragraphs and table cells. Headings are prefixed with ###
-    so structure is preserved. Empty paragraphs are skipped.
-    """
+    with ZipFile(io.BytesIO(data)) as archive:
+        if sum(entry.file_size for entry in archive.infolist()) > 100 * 1024**2:
+            raise ValueError("Expanded document exceeds limit.")
     doc = Document(io.BytesIO(data))
     lines = []
-
-    for para in doc.paragraphs:
-        text = para.text.strip()
-        if not text:
-            continue
-
-        if para.style.name.startswith("Heading"):
-            lines.append(f"### {text}")
-        else:
-            lines.append(text)
-
-    # Fee schedules etc. often live in tables
-    for table in doc.tables:
-        for row in table.rows:
-            cells = [c.text.strip() for c in row.cells if c.text.strip()]
-            if cells:
-                lines.append(" | ".join(cells))
-
-    return "\n\n".join(lines)
+    for block in doc.iter_inner_content():
+        if isinstance(block, Table):
+            for row in block.rows:
+                cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
+                if cells:
+                    lines.append(" | ".join(cells))
+        elif text := block.text.strip():
+            prefix = (
+                "### " if block.style and block.style.name.startswith("Heading") else ""
+            )
+            lines.append(prefix + text)
+    return clean("\n\n".join(lines))
 
 
-# ── Public entry point ────────────────────────────────────────────────────────
 def extract_text(data: bytes, ext: str) -> str:
     if ext == ".pdf":
-        raw = _extract_pdf(data)
-    elif ext == ".docx":
-        raw = _extract_docx(data)
-    else:
-        raise ValueError(f"Unsupported file type: {ext}")
-
-    return _clean_text(raw)
+        return _extract_pdf(data)
+    if ext == ".docx":
+        return _extract_docx(data)
+    raise ValueError(f"Unsupported file type: {ext}")

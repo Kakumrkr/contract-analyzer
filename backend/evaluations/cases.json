@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "Employment",
+    "law": "Oregon",
+    "clause": "Salary is paid on the last working day of each month.",
+    "positive": "the last working day",
+    "negative": "the first working day",
+    "question": "When is salary paid?",
+    "pattern": "last working day"
+  },
+  {
+    "kind": "NDA",
+    "law": "Texas",
+    "clause": "Confidentiality obligations survive termination for five years.",
+    "positive": "survive termination for five years",
+    "negative": "survive termination for six years",
+    "question": "How long does confidentiality survive termination?",
+    "pattern": "five|5"
+  },
+  {
+    "kind": "Lease",
+    "law": "California",
+    "clause": "Rent is due on the first day of each calendar month.",
+    "positive": "Rent is due … each calendar month",
+    "negative": "each calendar month ... Rent is due",
+    "question": "When is rent due?",
+    "pattern": "first|1st"
+  },
+  {
+    "kind": "Freelance",
+    "law": "Maine",
+    "clause": "The designer retains copyright until all invoices are paid.",
+    "positive": "designer retains copyright",
+    "negative": "designer transfers copyright",
+    "question": "Who holds copyright before payment?",
+    "pattern": "designer"
+  },
+  {
+    "kind": "Software license",
+    "law": "Delaware",
+    "clause": "The license permits no more than 25 active users.",
+    "positive": "no more than 25 active users",
+    "negative": "no more than 5 active users",
+    "question": "How many active users are permitted?",
+    "pattern": "25"
+  },
+  {
+    "kind": "Vendor",
+    "law": "Ohio",
+    "clause": "Delivery must occur within 45 days after receipt of payment.",
+    "positive": "delivery MUST occur within 45 days",
+    "negative": "Delivery must ... 30 ... after receipt",
+    "question": "How soon must delivery occur after payment?",
+    "pattern": "45"
+  },
+  {
+    "kind": "Consulting",
+    "law": "New York",
+    "clause": "The consultant’s hourly rate is fixed at $150.",
+    "positive": "consultant's hourly rate is fixed at $150",
+    "negative": "consultant's hourly rate is fixed at $15",
+    "question": "What is the hourly rate?",
+    "pattern": "150"
+  },
+  {
+    "kind": "Services",
+    "law": "Nevada",
+    "clause": "Either party may terminate upon 60 days’ written notice.",
+    "positive": "Either party may terminate ... written notice",
+    "negative": "Either party may terminate ... 0 days’ written notice",
+    "question": "What notice period is required to terminate?",
+    "pattern": "60"
+  }
+]

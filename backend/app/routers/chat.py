@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app import store
+from app import sample, store
 from app.config import MAX_QUESTION_CHARS
 from app.llm import LLMError, answer_question
 
@@ -23,21 +23,29 @@ class ChatRequest(BaseModel):
 
 @router.post("/")
 def chat(req: ChatRequest):
-    record = store.load(req.doc_id)
-    if record is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Document not found. Upload it again."
-        )
 
-    if not req.question.strip():
-        raise HTTPException(status_code=400, detail="Question is empty.")
-
+    record = store.fetch(req.doc_id)
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(400, "Question is empty.")
+    history = record["history"]
     try:
-        return answer_question(
-            record["text"],
-            req.question.strip(),
-            [t.model_dump() for t in req.history],
+        result = (
+            sample.answer(record["analysis"], question)
+            if record["sample"]
+            else answer_question(
+                record["text"],
+                question,
+                [t.model_dump() for t in req.history]
+                or [{"role": t["role"], "content": t["content"]} for t in history],
+            )
         )
     except LLMError as e:
-        raise HTTPException(status_code=502, detail=str(e))
+        raise HTTPException(502, str(e)) from e
+    turns = [
+        {"role": "user", "content": question},
+        {"role": "assistant", "content": result["answer"], **result},
+    ]
+    if not store.change(req.doc_id, history=(history + turns)[-50:]):
+        raise HTTPException(404, "Document unavailable.")
+    return result
