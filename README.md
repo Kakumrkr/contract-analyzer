@@ -1,73 +1,73 @@
-# ContractAI
+# Crease
 
-**Check AI findings against the original contract.** ContractAI extracts key terms from PDF and DOCX agreements, flags risks and answers follow-up questions. Select a citation to highlight the matching passage in the original PDF or extracted text.
+**Every word of the quote is in the contract. The contract says the opposite.**
 
-The Python backend checks quotations against the uploaded document and computes page numbers and text offsets. The React and TypeScript reader uses those coordinates to show the surrounding wording, including text skipped by an ellipsis.
+Crease reads a contract, points at the clauses that could hurt you, and checks every quote it shows you. When a quote skipped something, it opens the gap and shows you the words that were folded away.
 
-[Quick start](#quick-start) · [How it works](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Data handling](SECURITY.md) · [Sample PDF](backend/examples/service_agreement.pdf)
+### [Try it in your browser](https://kakumrkr.github.io/contract-analyzer/)
 
-![A renewal finding in ContractAI links directly to the highlighted 30-day notice clause on page one](docs/screenshots/analysis.png)
+[![A sentence from a contract reads "The cap does apply to Client's liability". The sheet is pulled open and the word "not" appears in the fold.](docs/crease.gif)](https://kakumrkr.github.io/contract-analyzer/)
 
-**Try the sample without an API key.** After [starting the app](#quick-start), select **Explore sample agreement**. Choose **Page 1** beside **Automatic renewal**, then **Original PDF** to check the 30-day notice period. In **Chat**, ask **Can rates increase?** and follow the answer to clause 2.3. The sample pairs prewritten findings and answers with the same PDF extractor and citation matcher used for uploads.
+## Why
 
-## What makes a citation useful?
+Reading a contract properly takes a long time, and the clauses that matter most are usually buried halfway down page three. A model can read the whole thing in seconds. The question is whether you can trust what it tells you.
 
-A quote can be genuine and still be misleading. For example, “The vendor may … terminate” can omit the word **not**. ContractAI checks the order and distance of the fragments and displays the full intervening passage. Unmatched findings remain visible with a warning. A match establishes where words appear. The interpretation still needs human review.
+The usual answer is to make it quote the text, then look the quote up. The first version of this project did that. It isn't enough. Every quote below is real, and every one gives you the wrong idea:
 
-| Review task | Implementation |
+| The quote | What it left out |
 | --- | --- |
-| Investigate a risk | Severity filter, affected-party explanation and source location when available |
-| Check the deal terms | Nine structured fields, summary and matched evidence |
-| Ask a follow-up | Recent conversation context, source links and partial-context warnings |
-| Compare revisions | Local word-level additions and deletions between two documents |
-| Scan for time limits | Set a minimum number of days and review up to 50 matching phrases in context |
-| Keep a record | Print or save a PDF report with findings and quotations |
+| "The cap does … apply to Client's liability" | **not** |
+| "Either party may terminate immediately" | for material breach **not** cured within 15 days of notice |
+| "Vendor may increase its rates … on 14 days notice" | by **up to 10%** per year |
+| "All deliverables remain the property of Vendor" | **until** full payment is received |
 
-<details>
-<summary>See the original PDF, chat and library</summary>
+All four come from [the three-page sample agreement](backend/examples/service_agreement.pdf). [The demo](https://kakumrkr.github.io/contract-analyzer/) has two more, and lets you fold the clauses yourself.
 
-![PDF.js displays the highlighted renewal paragraph in the uploaded page layout](docs/screenshots/original.png)
+## What it does
 
-![A question about pricing links to the rate increase clause](docs/screenshots/chat.png)
+![A finding about rate rises. The clause is highlighted in yellow, with the skipped words "by up to 10% per year" in pink.](docs/review.png)
 
-![Sample chat explains the boundaries of its prewritten answers](docs/screenshots/chat-guardrail.png)
+Yellow is what was quoted. Pink is what was left out.
 
-![Library with a sample review and a PDF or DOCX upload](docs/screenshots/upload.png)
+- **Finds the risky clauses** in a PDF or Word file, scores them from 1 to 5, and says who each one hurts.
+- **Checks any quote you paste in,** from an email, a colleague or a chatbot. No model needed.
+- **Answers questions** with the passage behind each answer. If nothing in the contract backs the answer, it says so.
+- **Pulls out the terms:** parties, dates, value, payment, renewal, termination, governing law.
+- **Compares two versions** word by word, and lists every deadline with a plain text search that doesn't depend on the model.
 
-</details>
+## Quotes it refuses
 
-## Quick start
+| The contract says | The quote says | |
+| --- | --- | --- |
+| a total fee of $240,000 | a total fee of $240 | Refused |
+| a non-exclusive licence | exclusive licence | Refused |
+| interest at 1.5% per month | interest … 5% per month | Refused |
+| Rent is due … each calendar month | each calendar month … Rent is due | Refused |
 
-With Docker Compose, run the following from the repository root.
+The first three used to get through. A figure or a hyphenated word can no longer be cut in half. There are [eleven of these](backend/evaluations/cases.json), and the page runs all of them in front of you.
+
+## Run it
+
+With Docker:
 
 ```sh
 docker compose up --build
 ```
 
-Open [localhost:8080](http://localhost:8080). The stack includes PostgreSQL, FastAPI, and nginx serving the React build. No key is required for the sample, document reader, comparison, day-count scan or citation checks. Use `docker compose down` to stop the stack. The database volume persists.
-
-To enable model analysis for your own uploads, set `OPENAI_API_KEY` in the shell or a local root `.env` before starting Compose. **This sends extracted text to OpenAI and can incur charges.** Use non-sensitive files. Read the [storage and session limits](SECURITY.md) before uploading.
+Open [localhost:8080](http://localhost:8080). Everything except the model review works without a key. To review your own files, set `OPENAI_API_KEY` before you start it. That sends the text of the contract to OpenAI and costs money, so read [what is stored and sent](SECURITY.md) first.
 
 <details>
-<summary>Run locally with SQLite, Python 3.12 and Node 24</summary>
-
-Create a virtual environment in the backend directory.
+<summary>Without Docker (Python 3.12, Node 22.13 or newer)</summary>
 
 ```sh
 cd backend
 python -m venv venv
-```
-
-Activate it with `.\venv\Scripts\Activate.ps1` in PowerShell or `source venv/bin/activate` on macOS and Linux. Then start the API.
-
-```sh
+source venv/bin/activate          # Windows: .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload
 ```
 
-For optional AI analysis, copy [backend/.env.example](backend/.env.example) to `backend/.env`, set the key and restart the API. The local API exposes [interactive documentation](http://localhost:8000/docs).
-
-Start the web app in a second terminal.
+In a second terminal:
 
 ```sh
 cd frontend
@@ -75,71 +75,48 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). Keep the same hostname for the API and browser so the session cookie travels with requests. For a different port, update `FRONTEND_ORIGIN` and `VITE_BACKEND_URL` as needed.
+Open [localhost:5173](http://localhost:5173). For the model review, copy `backend/.env.example` to `backend/.env` and add your key. Use the same hostname for the page and the API, or the session cookie won't travel.
 
 </details>
 
-## Engineering and evaluation
-
-| Local check | Result |
-| --- | --- |
-| Python API, extraction and property tests | 46 passed · 94.51% application statement coverage |
-| TypeScript unit tests | 4 passed |
-| Playwright on Edge | 3 passed · review, mobile layout and print flow |
-| Offline citation evaluation | 8/8 faithful quotes located · 8/8 edited quotes rejected · 8/8 correct pages |
-
-The [eight synthetic examples](backend/evaluations/cases.json) test whether the matcher locates faithful quotations and rejects edited ones. Model accuracy and legal judgment remain unevaluated. In the library, expand **How citation matching works** and select **Run citation checks** to inspect each case. The [evaluation guide](docs/evaluation.md) explains the optional model benchmark.
+## How it is built
 
 ```mermaid
 flowchart LR
-    A[PDF or DOCX] --> B[FastAPI extraction]
-    B --> C[(SQLite or PostgreSQL)]
-    B --> D[Bounded excerpts]
-    D --> E[Model proposals]
-    E --> F[Source matching]
-    B --> F
-    F --> C
-    C --> G[React review workspace]
-    G --> H[PDF.js and text highlights]
+    A[PDF or Word file] --> B[Text with page positions]
+    B --> C[Model proposes risks, terms and quotes]
+    C --> D[Matcher finds each quote]
+    B --> D
+    D --> E[Page, position and words left out]
+    E --> F[Reader highlights the passage]
 ```
 
-- **[Evidence matcher](backend/app/evidence.py)** maps normalized text back to original Unicode offsets and page ranges.
-- **[Review pipeline](backend/app/llm.py)** processes bounded excerpts, validates findings with Pydantic and records reported token use.
-- **[Persistence](backend/app/store.py)** scopes reads and writes to browser sessions and prevents delayed jobs from recreating deleted reviews.
-- **[CI](.github/workflows/ci.yml)** checks lint, types, tests, coverage, browser behavior, a production build and the PostgreSQL Compose stack.
+- **The model never supplies a page number.** It gives a quote. [evidence.py](backend/app/evidence.py) finds it, works out the page, and returns the skipped words and the rest of the sentence.
+- **One set of rules, two languages.** The browser has [its own copy of the matcher](frontend/src/matcher.ts), so checking a pasted quote needs no server. Python records its answers to 320 generated quotes, and the TypeScript tests have to match all of them.
+- **The demo is the real app.** The same React code runs on GitHub Pages with [a small stand-in for the API](frontend/src/demo/server.ts). A PDF you open there stays in the tab.
+- **Contract text is data.** It goes to the model inside tags it can't close early, and the output is cleaned and checked before anything is saved.
+- **Reviews are private to a browser session** and deleted after 24 hours. A slow job can't bring back a document you deleted.
 
-See [architecture and trade-offs](docs/architecture.md) for the sequence diagram, API map and failure handling.
+React, TypeScript, FastAPI, SQLAlchemy, PostgreSQL or SQLite, pdf.js. More in [how it works](docs/architecture.md) and [what is tested](docs/evaluation.md).
 
-## Verification
-
-From the backend directory with the virtual environment active, run the following.
+## Tests
 
 ```sh
-ruff check app tests evaluations migrations
-ruff format --check app tests evaluations migrations
-mypy app
-python -m pytest --cov=app --cov-fail-under=90
-python -m evaluations.run
+cd backend && python -m pytest          # API, extraction, matcher
+cd frontend && npm test                 # matcher parity, text positions
+npm run e2e                             # the full app in a real browser
+npm run e2e:demo                        # the public page
 ```
 
-From the frontend directory, keep the backend virtual environment active for Playwright and leave ports 5182 and 8012 free.
+None of them need a key or call a model. The browser tests also check accessibility, dark mode and screens down to 320 pixels wide. On Linux and macOS, run `npx playwright install chromium` once first.
 
-```sh
-npm run lint
-npm test
-npm run build
-# On Linux or macOS, install Chromium first
-npx playwright install chromium
-npm run e2e
-```
+## Where it stops
 
-The browser suite uses Edge on Windows and Chromium elsewhere. It starts its own API with a blank provider key.
+- It can tell you the words are there and what was skipped. It can't tell you what they mean. The sample shows why that matters: clause 1.2 renews the deal for a year, and clause 5.1 still lets either side leave on 30 days' notice. Quote either one perfectly and you have half the story.
+- "Words that change the meaning" is a fixed list: *not*, *unless*, *until*, *up to* and so on. It will miss some.
+- Scanned pages have no text to check. Very long contracts are cut off, and the page says so when that happens.
+- I haven't measured how good the model's legal reading is. This is not legal advice.
 
-## Limits
+---
 
-- This local review tool uses browser sessions and a default 24-hour retention window. It has no account recovery or sharing. Earlier JSON files remain outside the new retention system.
-- Image-only scans require OCR elsewhere. DOCX files use extracted text, and PDF highlights can span neighboring words.
-- Long agreements can exceed the configured processing budget. Chat selects a single excerpt and may miss cross-references. Check the full agreement for exceptions.
-- Model findings and risk scores can be wrong. This tool does not provide legal advice.
-
-[MIT](LICENSE) · Rama Krishna Rao Kakumani
+Built by Rama Krishna Rao Kakumani. [LinkedIn](https://www.linkedin.com/in/rama-kakumani) · [Portfolio](https://rama-kakum.vercel.app) · [MIT](LICENSE)

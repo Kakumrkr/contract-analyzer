@@ -1,34 +1,34 @@
-# Evaluation protocol
+# What is tested, and what isn't
 
-## Reproduce the offline checks
+## The quote checks
 
-From `backend` with the development dependencies installed, run `python -m evaluations.run`. The library also exposes **How citation matching works** with expandable examples. Both use the same [runner](../backend/evaluations/run.py) and [eight synthetic cases](../backend/evaluations/cases.json).
+Run `python -m evaluations.run` from `backend`, or scroll to **Quotes it refuses** on the page. Both use [eleven invented clauses](../backend/evaluations/cases.json).
 
-Each case places a governing-law statement on page one and a target clause on page two. The runner tries a faithful quote and an edited version. It exits unsuccessfully if any of the three checks regresses.
+Each case puts a clause on page two and tries a fair quote and a tampered one.
 
-| Check | Observed on Python 3.12, Windows | Failure condition |
-| --- | ---: | --- |
-| Faithful quotes located | 8 / 8 | Expected passage missing |
-| Edited quotes rejected | 8 / 8 | Changed or reordered wording accepted |
-| Correct opening page | 8 / 8 | Missing or wrong page |
+| Check | Result |
+| --- | ---: |
+| Fair quotes found | 11 of 11 |
+| Tampered quotes refused | 11 of 11 |
+| Right page | 11 of 11 |
 
-The fixtures cover employment, confidentiality, lease, freelance, licensing, vendor, consulting and services clauses. They are deliberately small regression examples. The same cases guided development, so these scores should never be presented as real-world model accuracy.
+The command fails if any of these drop. The cases are small and were written alongside the matcher. They catch regressions. They say nothing about how well a model reads a contract.
 
-The runner reports elapsed milliseconds per case. Offline timing includes index construction and two lookups on short strings. It excludes file extraction, network time and the user interface.
+## The model, if you pay for it
 
-## Optional provider evaluation
+`python -m evaluations.run --live` sends the same clauses to the model you configured. It makes 33 requests before retries and costs money. CI never runs it. It reports time, tokens and four simple counts:
 
-With a configured key, `python -m evaluations.run --live` sends synthetic text to the selected model. This costs money and makes 24 requests before retries. CI never enables it. The command outputs the model, prompt version, mean wall time per three-call case, total reported tokens, and counts for four simple checks.
+- Does the governing law field name the right place?
+- Does the answer contain the expected word or number?
+- Does at least one quote start on page two?
+- Does the model decline a question about the weather?
 
-- Does the governing law field include the expected jurisdiction?
-- Does the answer contain the expected word or numeric pattern?
-- Did at least one located answer quote begin on page two?
-- Did the model decline a weather question?
+A wrong answer can still contain the right word, so read these as smoke tests. No result is published here, because I don't have one worth publishing. A real benchmark needs contracts the prompts have never seen and a lawyer to mark them.
 
-Pattern matches can reward wrong answers. These checks cannot measure legal correctness, risk severity, unsupported reasoning or resistance to instructions embedded in a contract. No provider benchmark is claimed here. Use a separately annotated, held-out collection and human review before drawing broader conclusions.
+## The test suites
 
-## Test boundaries
+- [Python](../backend/tests) uses real PDF and Word parsing with a fake model client. It covers broken model output, missing quotes, long contracts, sessions, expiry, failed jobs and deletion. Hypothesis generates odd Unicode for the position tests. CI requires 90% statement coverage.
+- [TypeScript](../frontend/src) checks that the browser matcher gives the same answers as Python, and that highlights land on the right characters.
+- [Playwright](../frontend/e2e/workspace.spec.ts) runs twice: against the full app with no key, and against the public page. It checks accessibility with axe and looks for sideways scrolling at 320, 390 and 768 pixels. One test replaces the API's replies so it can watch a review finish without paying for one.
 
-The [API suite](../backend/tests) uses a fake model client and real document parsers. It exercises malformed output, missing evidence, multi-part analysis, session isolation, cleanup, job failure and deletion. Hypothesis generates Unicode prefixes for offset tests. The coverage gate measures Python statements under `app`.
-
-[Vitest](../frontend/src/spans.test.ts) checks page mapping and numeric rules. [Playwright](../frontend/e2e/workspace.spec.ts) runs the local API with an empty key, checks the sample through the browser, scans the risk view with axe, and tests mobile layout. The job transition test substitutes API responses for analysis so it can verify polling and print layout without billing a model.
+The model itself is never called in tests. The default is `gpt-6-luna`, which OpenAI names as the replacement for `gpt-4o-mini` when that shuts down on 14 January 2027.

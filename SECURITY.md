@@ -1,6 +1,6 @@
 # Data handling
 
-ContractAI is designed for local use with synthetic or non-sensitive documents. Keep the Compose services bound to loopback. Do not expose this setup publicly as a service for confidential agreements.
+Crease is designed for local use with synthetic or non-sensitive documents. Keep the Compose services bound to loopback. Do not expose this setup publicly as a service for confidential agreements.
 
 ## What stays on disk
 
